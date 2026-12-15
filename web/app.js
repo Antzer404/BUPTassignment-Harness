@@ -1607,10 +1607,23 @@
     const el = $('chatScroll');
     if (!el) return;
     requestAnimationFrame(() => {
+      // 注意：.chat-scroll 上有 CSS scroll-behavior:smooth，behavior:'auto' 会被当成平滑动画，
+      // 动画未结束时若遇到 scrollTop 还原（如终态后 refreshActiveSession 的渲染）会被打断并停在旧位置。
+      // 因此非平滑场景显式使用 'instant'。
+      if (smooth && !prefersReducedMotion()) {
+        try {
+          el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+          return;
+        } catch (_) { /* fall through to instant */ }
+      }
       try {
-        el.scrollTo({ top: el.scrollHeight, behavior: smooth ? scrollBehavior() : 'auto' });
+        el.scrollTo({ top: el.scrollHeight, behavior: 'instant' });
       } catch (_) {
         el.scrollTop = el.scrollHeight;
+      }
+      // 若同一帧内后续渲染又撑高了内容，再补一次（幂等）
+      if (el.scrollHeight - el.scrollTop - el.clientHeight > 2) {
+        try { el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }); } catch (_) { el.scrollTop = el.scrollHeight; }
       }
     });
   }
@@ -1629,7 +1642,10 @@
     updateMainVisibility();
     if (focusKey && view.showStream) restoreFocusKey(focusKey, stream);
     if (scroll === 'bottom') scrollToBottom(false);
-    else if (scroll === 'none') scrollEl.scrollTop = prevTop;
+    else if (scroll === 'none') {
+      // 保持滚动位置：同样要避开 CSS 平滑滚动，否则旧位置会被动画延迟应用
+      try { scrollEl.scrollTo({ top: prevTop, behavior: 'instant' }); } catch (_) { scrollEl.scrollTop = prevTop; }
+    }
     else if (nearBottom) scrollToBottom(false);
   }
 
@@ -3152,7 +3168,8 @@
       if (state.activeSessionId !== sid) return;
       syncSessionArtifactsFromTasks();
       ensureArtifactSelection();
-      renderMessages({ scroll: 'none' });
+      // 服务端刷新（终态收尾、重试、取消后等）：用户原本在底部则继续跟随到底，向上翻阅时保持当前位置
+      renderMessages({ scroll: 'auto' });
       refreshArtifacts();
       renderSessions();
       updateComposer();
