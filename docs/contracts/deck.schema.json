@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniworkbuddy.local/contracts/deck.schema.json",
+  "title": "MiniWorkBuddy Deck",
+  "description": "一份 PPT 的结构化描述（deck）。渲染器（PPTX / HTML 预览）、校验器与 LLM 写作技能共用这一格式。页面为 16:9（13.333in × 7.5in）。",
+  "type": "object",
+  "required": ["title", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "subtitle": { "type": "string", "maxLength": 80 },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 14,
+      "items": { "$ref": "#/$defs/slide" }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "skill_id": { "type": "string" },
+        "language": { "type": "string", "default": "zh-CN" },
+        "version": { "type": "integer", "minimum": 1 },
+        "created_at": { "type": "string" },
+        "source_files": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "slideBase": {
+      "type": "object",
+      "required": ["layout"],
+      "properties": {
+        "id": { "type": "string", "description": "可选，如 s1、s2；缺省由校验器按顺序补齐" },
+        "layout": {
+          "type": "string",
+          "enum": ["cover", "agenda", "section", "bullets", "two_col", "chart", "table", "stats", "quote", "closing"]
+        },
+        "title": { "type": "string", "description": "页面标题（cover/closing 用主标题，quote 可选）" },
+        "subtitle": { "type": "string" },
+        "notes": { "type": "string", "description": "演讲者备注（写入 PPT notes 与 notes_vN.md）" },
+        "source": { "type": "string", "description": "数据来源标注（chart / table / stats 页可选）" }
+      }
+    },
+    "slide": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "cover" },
+                "kicker": { "type": "string", "description": "标题上方小字，如「2026 年第三季度」" },
+                "author": { "type": "string" },
+                "date": { "type": "string" }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "agenda" },
+                "items": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "maxLength": 40 } }
+              },
+              "required": ["items"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "section" },
+                "number": { "type": "string", "description": "章节序号，如 01" },
+                "items": { "type": "array", "maxItems": 4, "items": { "type": "string" } }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "bullets" },
+                "bullets": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+                }
+              },
+              "required": ["bullets"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "two_col" },
+                "left": { "$ref": "#/$defs/column" },
+                "right": { "$ref": "#/$defs/column" }
+              },
+              "required": ["left", "right"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "chart" },
+                "chart": { "$ref": "#/$defs/chart" },
+                "insights": { "type": "array", "maxItems": 3, "items": { "type": "string" } }
+              },
+              "required": ["chart"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "table" },
+                "headers": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } },
+                "rows": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "items": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": ["string", "number"] } }
+                }
+              },
+              "required": ["headers", "rows"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "stats" },
+                "stats": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["value", "label"],
+                    "properties": {
+                      "value": { "type": "string", "maxLength": 16 },
+                      "label": { "type": "string", "maxLength": 24 },
+                      "note": { "type": "string", "maxLength": 40 }
+                    }
+                  }
+                }
+              },
+              "required": ["stats"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "quote" },
+                "quote": { "type": "string", "maxLength": 160 },
+                "author": { "type": "string" },
+                "role": { "type": "string" }
+              },
+              "required": ["quote"]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/slideBase" },
+            {
+              "properties": {
+                "layout": { "const": "closing" },
+                "items": { "type": "array", "maxItems": 4, "items": { "type": "string" } }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "column": {
+      "type": "object",
+      "required": ["heading", "items"],
+      "properties": {
+        "heading": { "type": "string", "maxLength": 24 },
+        "items": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "maxLength": 48 } }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "required": ["type", "categories", "series"],
+      "properties": {
+        "type": { "type": "string", "enum": ["bar", "line", "pie"] },
+        "title": { "type": "string", "maxLength": 32 },
+        "unit": { "type": "string", "maxLength": 6, "description": "如 辆、%、万元" },
+        "categories": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "maxLength": 20 } },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["name", "values"],
+            "properties": {
+              "name": { "type": "string", "maxLength": 24 },
+              "values": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "number" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
