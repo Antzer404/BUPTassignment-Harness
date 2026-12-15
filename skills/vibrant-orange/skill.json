@@ -1,0 +1,30 @@
+{
+  "id": "vibrant-orange",
+  "name": "活力橙",
+  "description": "暖橙主色、深棕封面与柔和色块装饰，轻快有亲和力，适合社团招新、活动策划与创意提案。",
+  "tags": ["活力", "创意", "活动", "橙色"],
+  "example_prompt": "帮我做一份 9 页的校园 AI 学习互助计划活动策划，活力橙风格，要有时间安排和预算。",
+  "default_slide_count": 9,
+  "default_structure": ["cover", "agenda", "bullets", "stats", "chart", "two_col", "table", "section", "closing"],
+  "theme": {
+    "colors": {
+      "bg": "#FFF9F4",
+      "ink": "#2B1C14",
+      "muted": "#7A6255",
+      "primary": "#EA580C",
+      "accent": "#F59E0B",
+      "on_primary": "#FFFFFF",
+      "surface": "#FFF1E6",
+      "line": "#F6DCC8",
+      "cover_bg": "#7C2D12",
+      "cover_ink": "#FFF7ED",
+      "cover_muted": "#F2C9A8",
+      "chart": ["#EA580C", "#F59E0B", "#0D9488", "#7C3AED", "#E11D48", "#65A30D"]
+    },
+    "fonts": {"title": "Microsoft YaHei", "body": "Microsoft YaHei"},
+    "motif": "blob",
+    "radius": "lg"
+  },
+  "content_guide": "轻快亲和的活动策划口吻：有画面感、有行动指令。标题用「主题 + 亮点」（如「AI 学习互助计划：让每个人都有一个学习搭子」），不超过 20 字。要点页 3-5 条，方案部分写清「谁、做什么、什么时候」；时间安排建议用表格（阶段/时间/内容）；预算或转化目标用图表或数据亮点呈现。允许 1-2 句有温度的口号，但避免夸张失实。",
+  "notes_guide": "每页备注补充现场互动或执行细节（负责同学、物料、时间节点等）。"
+}

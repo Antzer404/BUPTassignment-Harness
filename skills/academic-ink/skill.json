@@ -1,0 +1,30 @@
+{
+  "id": "academic-ink",
+  "name": "学术墨绿",
+  "description": "纸感米白底、墨绿主色与宋体标题，克制严谨，适合课程答辩、研究进展与方案论证。",
+  "tags": ["学术", "答辩", "研究", "墨绿"],
+  "example_prompt": "帮我做一份关于大学生 AI 工具使用调研的课程答辩 PPT，12 页，学术风格。",
+  "default_slide_count": 12,
+  "default_structure": ["cover", "agenda", "section", "bullets", "chart", "table", "two_col", "quote", "stats", "closing"],
+  "theme": {
+    "colors": {
+      "bg": "#FBFAF6",
+      "ink": "#1F2A24",
+      "muted": "#66736B",
+      "primary": "#14532D",
+      "accent": "#B45309",
+      "on_primary": "#FFFFFF",
+      "surface": "#EEF2EC",
+      "line": "#D8DED6",
+      "cover_bg": "#123B24",
+      "cover_ink": "#F5F3EC",
+      "cover_muted": "#B9CBBE",
+      "chart": ["#14532D", "#B45309", "#3F7A52", "#D9A05B", "#8A9A8E", "#5B6B82"]
+    },
+    "fonts": {"title": "SimSun", "body": "Microsoft YaHei"},
+    "motif": "line_grid",
+    "radius": "sm"
+  },
+  "content_guide": "学术答辩口吻：概念准确、逻辑递进、有依据。标题用名词短语或判断句（如「样本与研究方法」「AI 工具使用呈高频低信任特征」），避免营销化表达。要点页建议「方法/发现/局限」结构化，每条 25-40 字；图表页注明数据来源与样本量；表格页适合呈现分组对比；结论页引用一条有代表性的访谈原话更佳。数字保持前后一致，不确定的结论用「初步表明」等措辞。",
+  "notes_guide": "每页备注写清研究口径、样本量或数据来源，方便答辩追问时引用。"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tech-night",
+  "name": "科技夜",
+  "description": "深色背景、青色霓虹强调与点阵装饰，面向产品发布、技术分享与路演场景，对比强烈、节奏感强。",
+  "tags": ["科技", "发布", "路演", "深色"],
+  "example_prompt": "帮我做一份 10 页的 AI 学习助手产品路演，科技夜风格，要有数据和对比。",
+  "default_slide_count": 10,
+  "default_structure": ["cover", "agenda", "section", "bullets", "stats", "chart", "two_col", "quote", "table", "closing"],
+  "theme": {
+    "colors": {
+      "bg": "#0B1220",
+      "ink": "#E7EDF7",
+      "muted": "#8FA3BF",
+      "primary": "#22D3EE",
+      "accent": "#A78BFA",
+      "on_primary": "#06212B",
+      "surface": "#111C33",
+      "line": "#22314F",
+      "cover_bg": "#050A14",
+      "cover_ink": "#E7EDF7",
+      "cover_muted": "#7E93B3",
+      "chart": ["#22D3EE", "#A78BFA", "#34D399", "#FBBF24", "#FB7185", "#60A5FA"]
+    },
+    "fonts": {"title": "Microsoft YaHei", "body": "Microsoft YaHei"},
+    "motif": "dot_grid",
+    "radius": "md"
+  },
+  "content_guide": "科技路演口吻：短句、有冲击力、每页一个主张。标题用「动词/数字 + 结果」的短句（如「3 步生成一份能讲的 PPT」），不超过 18 字。要点页 3-4 条，每条不超过 28 字，可用「问题 → 方案 → 效果」结构。数据亮点页突出 2-4 个关键数字，并解释它对用户意味着什么。图表页优先展示增长或对比趋势；对比页用「旧方式 vs 新方式」两栏。避免堆砌术语，必要时用一句大白话解释。",
+  "notes_guide": "每页备注准备一句面向投资人/听众的补充说明，突出价值与差异化。"
+}

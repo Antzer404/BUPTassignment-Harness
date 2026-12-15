@@ -1,0 +1,30 @@
+{
+  "id": "minimal-ink",
+  "name": "极简墨白",
+  "description": "白底黑字、大面积留白、朱红点缀与同心圆装饰，安静克制，适合观点分享、读书报告与个人演讲。",
+  "tags": ["极简", "观点", "演讲", "黑白"],
+  "example_prompt": "帮我做一份 8 页的「如何用 AI 高效学习」主题分享，极简风格，观点鲜明。",
+  "default_slide_count": 8,
+  "default_structure": ["cover", "quote", "bullets", "section", "two_col", "stats", "chart", "closing"],
+  "theme": {
+    "colors": {
+      "bg": "#FFFFFF",
+      "ink": "#141414",
+      "muted": "#6B6B6B",
+      "primary": "#141414",
+      "accent": "#C2410C",
+      "on_primary": "#FFFFFF",
+      "surface": "#F5F4F0",
+      "line": "#E4E2DC",
+      "cover_bg": "#141414",
+      "cover_ink": "#FAFAF7",
+      "cover_muted": "#A3A3A3",
+      "chart": ["#141414", "#C2410C", "#8A8A8A", "#D4A373", "#4A4A4A", "#B08968"]
+    },
+    "fonts": {"title": "SimSun", "body": "Microsoft YaHei"},
+    "motif": "ring",
+    "radius": "none"
+  },
+  "content_guide": "极简观点口吻：一句话一个观点，留白即重点。标题尽量短（≤12 字），用判断句或提问式（如「工具不是答案」「为什么学了就忘」）。要点页最多 3 条，每条不超过 24 字，允许一条金句单独成页。少用数据和图表，若使用只放 1 个最关键的对比。措辞克制、不喊口号，适当用第二人称「你」制造对话感。",
+  "notes_guide": "每页备注写 1 句话的展开或故事线索，帮助现场自然衔接。"
+}

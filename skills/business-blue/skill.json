@@ -1,0 +1,30 @@
+{
+  "id": "business-blue",
+  "name": "商务蓝",
+  "description": "稳重、专业的商务汇报风格：深蓝封面、蓝色主强调、圆角卡片与角标装饰，适合工作汇报、项目复盘与经营分析。",
+  "tags": ["商务", "汇报", "通用", "蓝色"],
+  "example_prompt": "帮我做一份 2026 年第三季度新能源汽车市场分析汇报，10 页左右，用商务风。",
+  "default_slide_count": 10,
+  "default_structure": ["cover", "agenda", "bullets", "stats", "chart", "table", "two_col", "quote", "section", "closing"],
+  "theme": {
+    "colors": {
+      "bg": "#FFFFFF",
+      "ink": "#0F172A",
+      "muted": "#5B6B82",
+      "primary": "#1D4ED8",
+      "accent": "#0EA5E9",
+      "on_primary": "#FFFFFF",
+      "surface": "#F1F5FB",
+      "line": "#DCE4F0",
+      "cover_bg": "#0B1F3A",
+      "cover_ink": "#FFFFFF",
+      "cover_muted": "#9DB4D6",
+      "chart": ["#1D4ED8", "#0EA5E9", "#22C55E", "#F59E0B", "#EF4444", "#8B5CF6"]
+    },
+    "fonts": {"title": "Microsoft YaHei", "body": "Microsoft YaHei"},
+    "motif": "corner_bars",
+    "radius": "md"
+  },
+  "content_guide": "商务汇报口吻：结论先行、数据支撑、语言简洁专业。标题用「结论式短句」（不超过 20 字，如「新能源渗透率连续三月超 50%」），不要写成「市场分析」这类空标题。每页只讲清一个观点：要点页 3-5 条，每条不超过 35 字，动词开头更佳；数据页优先给出「大数字 + 一句话解释」；有数据时优先用图表或表格呈现，避免大段文字。封面副标题写清汇报对象与时间范围。整体保持克制：一页最多一处强调色，避免感叹号与空话套话。",
+  "notes_guide": "每页备注用 1-2 句话说明讲稿要点与数据口径，便于现场答辩。"
+}
