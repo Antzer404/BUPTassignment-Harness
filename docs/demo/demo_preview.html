@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="MiniWorkBuddy">
+<title>2026年Q3新能源汽车市场分析汇报 · 网页预览</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #5B6B82;
+  --primary: #1D4ED8;
+  --accent: #0EA5E9;
+  --on-primary: #FFFFFF;
+  --surface: #F1F5FB;
+  --line: #DCE4F0;
+  --cover-bg: #0B1F3A;
+  --cover-ink: #FFFFFF;
+  --cover-muted: #9DB4D6;
+  --chart-1: #1D4ED8;
+  --chart-2: #0EA5E9;
+  --chart-3: #22C55E;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+  --chart-6: #8B5CF6;
+  --font-title: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --motif: corner_bars;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.4; }
+.toolbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding: 10px clamp(14px, 3vw, 34px); background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); }
+.tb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+.tb-mark { flex: none; width: 9px; height: 22px; border-radius: 3px; background: linear-gradient(180deg, var(--primary), var(--accent)); }
+.tb-title { margin: 0; font-family: var(--font-title); font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.tb-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26vw; }
+.tb-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tb-skill { padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.tb-count { font-variant-numeric: tabular-nums; }
+.deck { max-width: 1280px; margin: 0 auto; padding: clamp(14px, 2.4vw, 30px) clamp(10px, 2.6vw, 32px) 30px; display: flex; flex-direction: column; gap: clamp(14px, 2vw, 26px); }
+.deck-end { max-width: 1280px; margin: 0 auto; padding: 0 16px 34px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+@media (max-width: 720px) { .tb-sub, .tb-hint { display: none; } }
+
+/* ---------- slide card ---------- */
+.slide { --r: 1.3cqw; position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 36px rgba(6, 12, 24, .14); font-family: var(--font-body); line-height: 1.4; }
+.slide[data-layout="cover"], .slide[data-layout="section"], .slide[data-layout="closing"] { background: var(--cover-bg); color: var(--cover-ink); border-color: transparent; }
+.slide[data-layout="quote"] { background: var(--surface); }
+.slide h2, .slide h3, .slide p, .slide ul, .slide ol, .slide blockquote { margin: 0; padding: 0; }
+.slide ul, .slide ol { list-style: none; }
+.slide svg { display: block; }
+.slide svg text { font-family: var(--font-body); }
+.slide[data-layout="closing"] .art { opacity: .42; }
+
+/* ---------- decorative motifs ---------- */
+.art { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.art i { position: absolute; display: block; }
+.m-corner_bars .c1 { background: var(--accent); }
+.m-corner_bars .c2 { background: var(--accent); opacity: .3; }
+.m-corner_bars .c3 { background: var(--accent); opacity: .75; border-radius: 999px; }
+.art--hero.m-corner_bars .c1 { right: 3.0cqw; top: 8.6cqw; width: 1.15cqw; height: 29cqw; border-radius: 0.6cqw; }
+.art--hero.m-corner_bars .c2 { right: 6.4cqw; top: 13.2cqw; width: 8.6cqw; height: 20cqw; border-radius: 1.3cqw; }
+.art--hero.m-corner_bars .c3 { right: 8.0cqw; bottom: 8.4cqw; width: 2.3cqw; height: 2.3cqw; }
+.art--content.m-corner_bars .c1 { right: 0; top: 0; width: 17cqw; height: 0.9cqw; border-radius: 0 0 0 0.5cqw; opacity: 1; }
+.art--content.m-corner_bars .c2 { right: 0; top: 0; width: 0.9cqw; height: 17cqw; border-radius: 0 0 0 0.5cqw; opacity: 1; }
+.art--content.m-corner_bars .c3 { right: 2.3cqw; top: 2.5cqw; width: 0.9cqw; height: 0.9cqw; opacity: 1; }
+
+.m-dot_grid .d1, .m-dot_grid .d2 { background-image: radial-gradient(circle, var(--accent) 0.14cqw, transparent 0.18cqw); background-size: 1.8cqw 1.8cqw; }
+.art--hero.m-dot_grid .d1 { right: 3.6cqw; top: 9.6cqw; width: 27cqw; height: 31cqw; opacity: .62; }
+.art--hero.m-dot_grid .d2 { right: 9.0cqw; bottom: 6.4cqw; width: 12cqw; height: 11cqw; opacity: .3; background-size: 1.6cqw 1.6cqw; }
+.art--content.m-dot_grid .d1 { right: 2.2cqw; top: 2.0cqw; width: 12.5cqw; height: 6.4cqw; opacity: .38; background-size: 1.5cqw 1.5cqw; }
+.art--content.m-dot_grid .d2 { display: none; }
+
+.art--hero.m-ring .r1 { right: 2.4cqw; top: 50%; width: 29cqw; height: 29cqw; margin-top: -14.5cqw; border-radius: 50%; border: 0.55cqw solid var(--accent); opacity: .82; }
+.art--hero.m-ring .r2 { right: 7.2cqw; top: 50%; width: 20cqw; height: 20cqw; margin-top: -10cqw; border-radius: 50%; border: 0.5cqw solid var(--cover-muted); opacity: .5; }
+.art--hero.m-ring .r3 { right: 11.9cqw; top: 50%; width: 10.4cqw; height: 10.4cqw; margin-top: -5.2cqw; border-radius: 50%; background: var(--accent); opacity: .22; }
+.art--content.m-ring .r1 { right: -8.2cqw; top: -10.4cqw; width: 25cqw; height: 25cqw; border-radius: 50%; border: 0.5cqw solid var(--primary); opacity: .16; }
+.art--content.m-ring .r2 { right: -3.8cqw; top: -6.0cqw; width: 16cqw; height: 16cqw; border-radius: 50%; border: 0.5cqw solid var(--accent); opacity: .3; }
+.art--content.m-ring .r3 { right: 0; top: -2.2cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--accent); opacity: .16; }
+
+.art--hero.m-line_grid .l1 { right: 3.8cqw; top: 7.4cqw; width: 24cqw; height: 35cqw; background-image: linear-gradient(var(--accent) 0.09cqw, transparent 0.09cqw), linear-gradient(90deg, var(--accent) 0.09cqw, transparent 0.09cqw); background-size: 2.9cqw 2.9cqw; opacity: .3; }
+.art--hero.m-line_grid .l2 { right: 3.8cqw; top: 7.4cqw; width: 24cqw; height: 35cqw; border: 0.34cqw solid var(--accent); opacity: .55; }
+.art--content.m-line_grid .l1 { right: 0; top: 0; width: 20cqw; height: 11cqw; background-image: linear-gradient(var(--primary) 0.08cqw, transparent 0.08cqw), linear-gradient(90deg, var(--primary) 0.08cqw, transparent 0.08cqw); background-size: 2.5cqw 2.5cqw; opacity: .22; }
+.art--content.m-line_grid .l2 { right: 0; top: 0; width: 8.4cqw; height: 0.9cqw; background: var(--accent); opacity: .85; }
+
+.m-blob .b1 { border-radius: 50%; background: var(--accent); }
+.m-blob .b2 { border-radius: 50%; background: var(--cover-muted); }
+.m-blob .b3 { background: var(--accent); }
+.art--hero.m-blob .b1 { right: 3.6cqw; top: 8.6cqw; width: 27cqw; height: 27cqw; opacity: .3; }
+.art--hero.m-blob .b2 { right: 9.6cqw; top: 21cqw; width: 18cqw; height: 18cqw; opacity: .22; }
+.art--hero.m-blob .b3 { right: 13.4cqw; top: 12.6cqw; width: 8.2cqw; height: 8.2cqw; border-radius: 2.0cqw; opacity: .72; transform: rotate(12deg); }
+.art--content.m-blob .b1 { right: -7cqw; bottom: -9cqw; width: 25cqw; height: 25cqw; opacity: .14; }
+.art--content.m-blob .b2 { right: 9cqw; bottom: -11cqw; width: 16cqw; height: 16cqw; opacity: .1; }
+.art--content.m-blob .b3 { display: none; }
+
+/* ---------- stage & shared slide chrome ---------- */
+.stage { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 4.4cqw 5.6cqw 2.8cqw; }
+.s-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 1.4cqw; overflow: hidden; }
+.s-body--fill { justify-content: stretch; }
+.s-head { display: flex; align-items: flex-start; gap: 2.1cqw; flex: none; }
+.s-head-bar { flex: none; width: 0.9cqw; align-self: stretch; min-height: 4.4cqw; border-radius: 0.5cqw; background: linear-gradient(180deg, var(--primary), var(--accent)); }
+.s-head-txt { flex: 1 1 auto; min-width: 0; }
+.s-title { font-family: var(--font-title); font-weight: 700; color: var(--ink); line-height: 1.18; letter-spacing: .01em; overflow-wrap: anywhere; }
+.s-sub { color: var(--muted); line-height: 1.35; margin-top: 0.7cqw; overflow-wrap: anywhere; }
+.s-foot { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; border-top: 0.1cqw solid var(--line); padding-top: 1.0cqw; margin-top: 1.2cqw; font-size: 1.04cqw; color: var(--muted); letter-spacing: .02em; }
+.s-foot .foot-r { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s-foot--plain { border-top-color: transparent; padding-top: 0; margin-top: 0.4cqw; }
+.s-foot--dim { color: var(--cover-muted); }
+.s-source { flex: none; text-align: right; font-size: 0.98cqw; color: var(--muted); margin-top: 0.9cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-source--dim { color: var(--cover-muted); }
+
+/* ---------- cover ---------- */
+.stage--cover { padding: 6.2cqw 6.8cqw 3.0cqw; }
+.stage--cover .cv-wrap { width: 62cqw; max-width: 100%; }
+.cv-kicker { font-size: 1.38cqw; font-weight: 700; letter-spacing: .16em; color: var(--accent); margin-bottom: 2.2cqw; }
+.cv-title { font-family: var(--font-title); font-weight: 700; color: var(--cover-ink); line-height: 1.16; letter-spacing: .01em; overflow-wrap: anywhere; }
+.cv-rule { width: 5.2cqw; height: 0.55cqw; border-radius: 999px; background: var(--accent); margin: 2.4cqw 0 2.0cqw; }
+.cv-sub { color: var(--cover-muted); line-height: 1.5; max-width: 54cqw; overflow-wrap: anywhere; }
+.cv-meta { margin-top: 3.0cqw; display: flex; align-items: center; gap: 1.5cqw; font-size: 1.18cqw; color: var(--cover-muted); letter-spacing: .03em; }
+.cv-meta-dot { flex: none; width: 0.42cqw; height: 0.42cqw; border-radius: 50%; background: var(--accent); }
+
+/* ---------- agenda ---------- */
+.ag-list { display: flex; flex-direction: column; }
+.ag-row { display: flex; align-items: center; gap: 2.0cqw; }
+.ag-badge { flex: none; width: 3.5cqw; height: 3.5cqw; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.32cqw; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ag-txt { color: var(--ink); line-height: 1.32; overflow-wrap: anywhere; flex: 1 1 auto; min-width: 0; }
+
+/* ---------- section ---------- */
+.stage--section { padding: 5.6cqw 6.8cqw 3.0cqw; }
+.stage--section .sec-wrap { width: 62cqw; max-width: 100%; }
+.sec-num { font-family: var(--font-title); font-weight: 800; color: var(--accent); line-height: 0.94; letter-spacing: .02em; opacity: .95; }
+.sec-title { font-family: var(--font-title); color: var(--cover-ink); font-weight: 700; line-height: 1.16; margin-top: 1.4cqw; overflow-wrap: anywhere; }
+.sec-rule { width: 4.8cqw; height: 0.52cqw; border-radius: 999px; background: var(--accent); margin: 2.2cqw 0 1.8cqw; }
+.sec-sub { color: var(--cover-muted); line-height: 1.48; overflow-wrap: anywhere; }
+.sec-items { display: flex; flex-direction: column; margin-top: 2.8cqw; }
+.sec-item { display: flex; align-items: flex-start; gap: 1.2cqw; color: var(--cover-muted); line-height: 1.38; overflow-wrap: anywhere; }
+.sec-dot { flex: none; width: 0.58cqw; height: 0.58cqw; border-radius: 50%; background: var(--accent); margin-top: 0.58cqw; }
+
+/* ---------- bullets ---------- */
+.bl-list { display: flex; flex-direction: column; }
+.bl-row { display: flex; align-items: flex-start; gap: 1.5cqw; }
+.bl-dot { flex: none; width: 0.74cqw; height: 0.74cqw; border-radius: 50%; background: var(--accent); }
+.bl-txt { flex: 1 1 auto; min-width: 0; color: var(--ink); line-height: 1.34; overflow-wrap: anywhere; }
+
+/* ---------- two_col ---------- */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.2cqw; flex: 1 1 auto; min-height: 0; }
+.card { background: var(--surface); border: 0.09cqw solid var(--line); border-radius: var(--r); padding: 2.9cqw 3.0cqw; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.card-head { display: flex; align-items: center; gap: 1.2cqw; flex: none; margin-bottom: 1.9cqw; }
+.card-bar { flex: none; width: 0.5cqw; height: 2.5cqw; border-radius: 999px; background: var(--accent); }
+.card-title { font-family: var(--font-title); font-weight: 700; color: var(--primary); line-height: 1.22; overflow-wrap: anywhere; }
+.card-list { display: flex; flex-direction: column; }
+.card-row { display: flex; align-items: flex-start; gap: 1.15cqw; }
+.c-dot { flex: none; width: 0.56cqw; height: 0.56cqw; border-radius: 50%; background: var(--accent); }
+.card-txt { flex: 1 1 auto; min-width: 0; color: var(--ink); line-height: 1.34; overflow-wrap: anywhere; }
+
+/* ---------- chart ---------- */
+.chart-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 2.8cqw; flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.chart-grid--full { grid-template-columns: minmax(0, 1fr); }
+.chart-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.chart-head { flex: none; display: flex; align-items: baseline; gap: 1.2cqw; flex-wrap: wrap; margin-bottom: 0.4cqw; }
+.chart-title { font-family: var(--font-title); font-weight: 700; color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
+.chart-unit { font-size: 1.05cqw; color: var(--muted); white-space: nowrap; }
+.chart-canvas { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.chart-canvas svg { width: 100%; height: 100%; }
+.legend { flex: none; display: flex; flex-wrap: wrap; gap: 0.6cqw 2.2cqw; padding-top: 0.5cqw; }
+.legend li { display: flex; align-items: center; gap: 0.7cqw; font-size: 1.08cqw; color: var(--muted); min-width: 0; }
+.legend i { flex: none; width: 0.95cqw; height: 0.95cqw; border-radius: 0.25cqw; }
+.legend span { overflow-wrap: anywhere; }
+.insights { background: var(--surface); border: 0.09cqw solid var(--line); border-radius: var(--r); padding: 2.6cqw 2.7cqw; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.ins-head { flex: none; display: flex; align-items: center; gap: 1.1cqw; margin-bottom: 1.7cqw; }
+.ins-bar { flex: none; width: 0.5cqw; height: 2.2cqw; border-radius: 999px; background: var(--accent); }
+.ins-title { font-family: var(--font-title); font-weight: 700; font-size: 1.45cqw; color: var(--primary); }
+.ins-list { display: flex; flex-direction: column; }
+.ins-row { display: flex; align-items: flex-start; gap: 1.1cqw; }
+.ins-dot { flex: none; width: 0.56cqw; height: 0.56cqw; border-radius: 50%; background: var(--accent); }
+.ins-txt { flex: 1 1 auto; min-width: 0; color: var(--ink); line-height: 1.36; overflow-wrap: anywhere; }
+.pie-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; gap: 2.2cqw; width: 100%; }
+.pie-fig { flex: 0 0 44%; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.pie-fig svg { width: 100%; height: 100%; max-height: 100%; }
+.pie-legend { flex: 1 1 56%; min-width: 0; display: flex; flex-direction: column; gap: 0.9cqw; max-height: 100%; overflow: hidden; }
+.pie-legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9cqw; font-size: 1.06cqw; color: var(--ink); }
+.pie-legend i { flex: none; width: 0.9cqw; height: 0.9cqw; border-radius: 0.24cqw; }
+.pie-legend .pl-name { color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+.pie-legend .pl-val { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.98cqw; }
+
+/* ---------- table ---------- */
+.tbl-box { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.tbl-wrap { width: 100%; border: 0.09cqw solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); }
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; line-height: 1.3; }
+.tbl th { background: var(--primary); color: var(--on-primary); font-weight: 700; text-align: left; vertical-align: middle; padding: 0.48cqw 0.95cqw; overflow-wrap: anywhere; }
+.tbl td { color: var(--ink); vertical-align: middle; padding: 0.48cqw 0.95cqw; border-bottom: 0.07cqw solid var(--line); overflow-wrap: anywhere; }
+.tbl tbody tr:nth-child(even) { background: var(--surface); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------- stats ---------- */
+.stats-grid { display: flex; gap: 2.2cqw; flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.stat-card { flex: 1 1 0; min-width: 0; background: var(--surface); border: 0.09cqw solid var(--line); border-radius: var(--r); padding: 3.0cqw 2.7cqw; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.stat-bar { flex: none; width: 3.4cqw; height: 0.5cqw; border-radius: 999px; background: var(--accent); margin-bottom: 2.4cqw; }
+.stat-val { font-family: var(--font-title); font-weight: 700; color: var(--primary); line-height: 1.08; letter-spacing: .01em; overflow-wrap: anywhere; }
+.stat-lab { color: var(--ink); font-weight: 700; line-height: 1.28; margin-top: 1.0cqw; overflow-wrap: anywhere; text-wrap: balance; }
+.stat-note { color: var(--muted); line-height: 1.35; margin-top: 0.8cqw; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* ---------- quote ---------- */
+.stage--quote { padding: 4.4cqw 5.6cqw 2.8cqw; }
+.stage--quote .q-wrap { width: 80cqw; max-width: 100%; margin: 0 auto; }
+.q-eyebrow { display: flex; align-items: center; gap: 1.1cqw; flex: none; color: var(--primary); font-size: 1.32cqw; font-weight: 700; letter-spacing: .06em; margin-bottom: 2.6cqw; }
+.q-eyebrow i { flex: none; width: 0.5cqw; height: 2.0cqw; border-radius: 999px; background: var(--accent); }
+.q-eyebrow .q-sub { font-style: normal; font-weight: 400; color: var(--muted); letter-spacing: .02em; font-size: 1.15cqw; }
+.q-mark { font-family: Georgia, "Times New Roman", "SimSun", serif; font-size: 13cqw; line-height: 0.6; height: 5.4cqw; color: var(--accent); opacity: .55; }
+.q-text { font-family: var(--font-title); color: var(--ink); line-height: 1.36; letter-spacing: .01em; overflow-wrap: anywhere; }
+.q-by { display: flex; align-items: center; gap: 1.1cqw; margin-top: 2.4cqw; }
+.q-by i { flex: none; width: 2.8cqw; height: 0.16cqw; border-radius: 999px; background: var(--accent); }
+.q-by b { color: var(--ink); font-size: 1.44cqw; font-weight: 700; }
+.q-by span { color: var(--muted); font-size: 1.24cqw; }
+
+/* ---------- closing ---------- */
+.stage--closing { padding: 5.6cqw 7.0cqw 3.0cqw; align-items: center; text-align: center; }
+.stage--closing .s-body { align-items: center; width: 100%; }
+.stage--closing .cl-wrap { width: 74cqw; max-width: 100%; margin: 0 auto; }
+.stage--closing .s-foot { align-self: stretch; }
+.cl-title { font-family: var(--font-title); font-weight: 700; color: var(--cover-ink); line-height: 1.14; letter-spacing: .02em; overflow-wrap: anywhere; }
+.cl-rule { width: 4.8cqw; height: 0.55cqw; border-radius: 999px; background: var(--accent); margin: 2.4cqw auto 2.0cqw; }
+.cl-sub { color: var(--cover-muted); line-height: 1.5; max-width: 58cqw; margin: 0 auto; overflow-wrap: anywhere; }
+.cl-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.0cqw 2.6cqw; margin-top: 2.6cqw; color: var(--cover-muted); font-size: 1.25cqw; }
+.cl-items li { display: flex; align-items: center; gap: 0.8cqw; }
+.cl-items i { flex: none; width: 0.55cqw; height: 0.55cqw; border-radius: 50%; background: var(--accent); }
+.cl-contact { margin-top: 1.8cqw; color: var(--accent); font-size: 1.25cqw; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: #ffffff; }
+  .toolbar, .deck-end { display: none !important; }
+  .deck { display: block; max-width: none; margin: 0; padding: 0; }
+  .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="tb-brand"><span class="tb-mark" aria-hidden="true"></span><h1 class="tb-title">2026年Q3新能源汽车市场分析汇报</h1><span class="tb-sub">面向公司管理层｜数据周期 2026年7—9月</span></div>
+  <div class="tb-meta"><span class="tb-skill">商务蓝</span><span class="tb-count">共 8 页</span><span class="tb-hint">可滚动查看全部 8 页</span></div>
+</header>
+<main class="deck" id="deck" aria-label="幻灯片列表">
+<section class="slide" data-slide="1" data-layout="cover" aria-label="第 1 页：2026年Q3新能源汽车市场分析汇报" style="--r:1.3cqw"><div class="art art--hero m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage stage--cover"><div class="s-body"><div class="cv-wrap"><div class="cv-kicker">季度经营分析</div><h2 class="cv-title" style="font-size:4.38cqw">2026年Q3新能源汽车市场分析汇报</h2><div class="cv-rule" aria-hidden="true"></div><p class="cv-sub" style="font-size:1.67cqw">面向公司管理层｜数据周期 2026年7—9月</p><div class="cv-meta"><span class="cv-meta-dot" aria-hidden="true"></span><span>市场分析组 · 2026年10月</span></div></div></div><div class="s-foot s-foot--plain s-foot--dim"><span class="foot-l">商务蓝</span></div></div></section>
+<section class="slide" data-slide="2" data-layout="agenda" aria-label="第 2 页：汇报框架：从数据盘面到落地方向" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">汇报框架：从数据盘面到落地方向</h2></div></div><div class="s-body"><ol class="ag-list" style="gap:4.03cqw"><li class="ag-row"><span class="ag-badge" aria-hidden="true">01</span><span class="ag-txt" style="font-size:2.29cqw">季度盘面：9月销量冲高至11340辆，同比增58%</span></li><li class="ag-row"><span class="ag-badge" aria-hidden="true">02</span><span class="ag-txt" style="font-size:2.29cqw">结构拆解：品牌与区域销量集中度持续上行</span></li><li class="ag-row"><span class="ag-badge" aria-hidden="true">03</span><span class="ag-txt" style="font-size:2.29cqw">量价对比：比亚迪稳量低价，特斯拉高均价负增长</span></li><li class="ag-row"><span class="ag-badge" aria-hidden="true">04</span><span class="ag-txt" style="font-size:2.29cqw">落地方向：补增量区域、优化均价结构的三条动作</span></li></ol></div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">02 / 08</span></div></div></section>
+<section class="slide" data-slide="3" data-layout="stats" aria-label="第 3 页：9月销量冲高至11,340辆，同比增58%" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">9月销量冲高至11,340辆，同比增58%</h2></div></div><div class="s-body s-body--fill"><div class="stats-grid" style="gap:2.25cqw"><div class="stat-card"><span class="stat-bar" aria-hidden="true"></span><div class="stat-val" style="font-size:3.07cqw">11,340 辆</div><div class="stat-lab" style="font-size:1.67cqw">9月单月销量峰值</div><div class="stat-note" style="font-size:1.15cqw">为本季度样本最高值，较均值高约2.3倍</div></div><div class="stat-card"><span class="stat-bar" aria-hidden="true"></span><div class="stat-val" style="font-size:4.79cqw">58%</div><div class="stat-lab" style="font-size:1.67cqw">9月同比增速最高</div><div class="stat-note" style="font-size:1.15cqw">季末冲量带动增速触顶</div></div><div class="stat-card"><span class="stat-bar" aria-hidden="true"></span><div class="stat-val" style="font-size:2.81cqw">26.05 万元</div><div class="stat-lab" style="font-size:1.67cqw">平均成交均价</div><div class="stat-note" style="font-size:1.15cqw">区间14.8万—38.5万元</div></div><div class="stat-card"><span class="stat-bar" aria-hidden="true"></span><div class="stat-val" style="font-size:3.54cqw">1,008 辆</div><div class="stat-lab" style="font-size:1.67cqw">单月单区域最低销量</div><div class="stat-note" style="font-size:1.15cqw">尾部区域与品牌贡献偏弱</div></div></div></div><div class="s-source">数据来源：新能源汽车销量_2026Q3.csv（72行）</div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">03 / 08</span></div></div></section>
+<section class="slide" data-slide="4" data-layout="chart" aria-label="第 4 页：销量向头部集中，品牌增速分化明显" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">销量向头部集中，品牌增速分化明显</h2></div></div><div class="s-body s-body--fill"><div class="chart-grid"><div class="chart-main"><div class="chart-head"><h3 class="chart-title" style="font-size:1.88cqw">头部品牌分区域销量对比（2026-07）</h3><span class="chart-unit">单位：辆</span></div><div class="chart-canvas"><svg viewBox="0 0 760 360" role="img" aria-label="柱状图：头部品牌分区域销量对比（2026-07）" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><text x="50.0" y="316.5" text-anchor="end" font-size="12" font-weight="400" style="fill:var(--muted)">0</text><line x1="58" y1="237.5" x2="746.0" y2="237.5" style="stroke:var(--line)" stroke-width="1"/><text x="50.0" y="242.0" text-anchor="end" font-size="12" font-weight="400" style="fill:var(--muted)">2,500</text><line x1="58" y1="163.0" x2="746.0" y2="163.0" style="stroke:var(--line)" stroke-width="1"/><text x="50.0" y="167.5" text-anchor="end" font-size="12" font-weight="400" style="fill:var(--muted)">5,000</text><line x1="58" y1="88.5" x2="746.0" y2="88.5" style="stroke:var(--line)" stroke-width="1"/><text x="50.0" y="93.0" text-anchor="end" font-size="12" font-weight="400" style="fill:var(--muted)">7,500</text><line x1="58" y1="14.0" x2="746.0" y2="14.0" style="stroke:var(--line)" stroke-width="1"/><text x="50.0" y="18.5" text-anchor="end" font-size="12" font-weight="400" style="fill:var(--muted)">10,000</text><line x1="58" y1="312.0" x2="746.0" y2="312.0" style="stroke:var(--muted);stroke-opacity:0.5" stroke-width="1.2"/><rect x="92.3" y="27.2" width="46.0" height="284.8" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 比亚迪·华东：9,557</title></rect><rect x="207.0" y="118.2" width="46.0" height="193.8" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 比亚迪·华南：6,504</title></rect><rect x="321.7" y="150.8" width="46.0" height="161.2" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 比亚迪·华北：5,408</title></rect><rect x="436.3" y="162.5" width="46.0" height="149.5" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 比亚迪·西南：5,018</title></rect><rect x="551.0" y="132.6" width="46.0" height="179.4" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 特斯拉·华东：6,021</title></rect><rect x="665.7" y="208.1" width="46.0" height="103.9" rx="3.0" style="fill:var(--chart-1)"><title>销量(辆) · 特斯拉·华南：3,487</title></rect><text x="115.3" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">比亚迪·华东</text><text x="230.0" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">比亚迪·华南</text><text x="344.7" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">比亚迪·华北</text><text x="459.3" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">比亚迪·西南</text><text x="574.0" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">特斯拉·华东</text><text x="688.7" y="331.0" text-anchor="middle" font-size="12.5" style="fill:var(--ink)">特斯拉·华南</text></svg></div><ul class="legend"><li><i style="background:var(--chart-1)" aria-hidden="true"></i><span>销量(辆)</span></li></ul></div><aside class="insights" aria-label="关键洞察"><div class="ins-head"><span class="ins-bar" aria-hidden="true"></span><h3 class="ins-title">关键洞察</h3></div><ul class="ins-list" style="gap:1.94cqw"><li class="ins-row"><span class="ins-dot" style="margin-top:0.80cqw" aria-hidden="true"></span><span class="ins-txt" style="font-size:1.61cqw">比亚迪华东9557辆居首，占7月样本26.6%</span></li><li class="ins-row"><span class="ins-dot" style="margin-top:0.80cqw" aria-hidden="true"></span><span class="ins-txt" style="font-size:1.61cqw">比亚迪各区域同比+14.8%，特斯拉为-4.5%</span></li><li class="ins-row"><span class="ins-dot" style="margin-top:0.80cqw" aria-hidden="true"></span><span class="ins-txt" style="font-size:1.61cqw">特斯拉均价26.8万元，高出比亚迪8.2万元</span></li></ul></aside></div></div><div class="s-source">数据来源：新能源汽车销量_2026Q3.csv，2026-07明细</div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">04 / 08</span></div></div></section>
+<section class="slide" data-slide="5" data-layout="two_col" aria-label="第 5 页：比亚迪稳量低价，特斯拉高均价负增长" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">比亚迪稳量低价，特斯拉高均价负增长</h2></div></div><div class="s-body s-body--fill"><div class="cards"><div class="card"><div class="card-head"><span class="card-bar" aria-hidden="true"></span><h3 class="card-title" style="font-size:1.98cqw">比亚迪：稳量低价</h3></div><ul class="card-list" style="gap:1.90cqw"><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">7月四区域合计销量26,487辆</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">单价稳定在18.6万元，低于均值26.05万元</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">同比增长14.8%，各区域增速一致</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">华东单区9557辆，为全部样本最高</span></li></ul></div><div class="card"><div class="card-head"><span class="card-bar" aria-hidden="true"></span><h3 class="card-title" style="font-size:1.98cqw">特斯拉：高均价负增长</h3></div><ul class="card-list" style="gap:1.90cqw"><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">均价26.8万元，较比亚迪高8.2万元</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">同比-4.5%，是本季度唯一负增长品牌</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">华东6021辆、华南3487辆，规模不足比亚迪四成</span></li><li class="card-row"><span class="c-dot" style="margin-top:0.84cqw" aria-hidden="true"></span><span class="card-txt" style="font-size:1.67cqw">高价结构未转化为增量，需重估定价策略</span></li></ul></div></div></div><div class="s-source">数据来源：新能源汽车销量_2026Q3.csv，2026-07明细</div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">05 / 08</span></div></div></section>
+<section class="slide" data-slide="6" data-layout="table" aria-label="第 6 页：华东贡献主要销量，区域集中度偏高" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">华东贡献主要销量，区域集中度偏高</h2></div></div><div class="s-body"><div class="tbl-box"><div class="tbl-wrap"><table class="tbl" style="font-size:1.56cqw"><colgroup><col style="width:61.34%"><col style="width:38.66%"></colgroup><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>暂无数据</td><td>—</td></tr></tbody></table></div></div></div><div class="s-source">数据来源：新能源汽车销量_2026Q3.csv，2026-07明细；占比按在册区域合计计算，“—”表示当月无记录</div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">06 / 08</span></div></div></section>
+<section class="slide" data-slide="7" data-layout="bullets" aria-label="第 7 页：下一步补区域增量、调均价结构" style="--r:1.3cqw"><div class="art art--content m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage"><div class="s-head"><span class="s-head-bar" aria-hidden="true"></span><div class="s-head-txt"><h2 class="s-title" style="font-size:3.12cqw">下一步补区域增量、调均价结构</h2></div></div><div class="s-body"><ul class="bl-list" style="gap:3.05cqw"><li class="bl-row"><span class="bl-dot" style="margin-top:1.17cqw" aria-hidden="true"></span><span class="bl-txt" style="font-size:2.29cqw">补空白区域：10月底前在华北、西南增设2家门店</span></li><li class="bl-row"><span class="bl-dot" style="margin-top:1.17cqw" aria-hidden="true"></span><span class="bl-txt" style="font-size:2.29cqw">提价结构：20万元以上车型销量占比提至35%</span></li><li class="bl-row"><span class="bl-dot" style="margin-top:1.17cqw" aria-hidden="true"></span><span class="bl-txt" style="font-size:2.29cqw">稳住基本盘：华东、华南守住月销1.5万辆以上</span></li><li class="bl-row"><span class="bl-dot" style="margin-top:1.17cqw" aria-hidden="true"></span><span class="bl-txt" style="font-size:2.29cqw">定价复盘：特斯拉均价26.8万元，测算下调2万元弹性</span></li><li class="bl-row"><span class="bl-dot" style="margin-top:1.17cqw" aria-hidden="true"></span><span class="bl-txt" style="font-size:2.29cqw">跟进机制：周度销量看板，市场与销售联合复盘</span></li></ul></div><div class="s-foot"><span class="foot-l">2026年Q3新能源汽车市场分析汇报</span><span class="foot-r">07 / 08</span></div></div></section>
+<section class="slide" data-slide="8" data-layout="closing" aria-label="第 8 页：结论：增长延续，结构待优化" style="--r:1.3cqw"><div class="art art--hero m-corner_bars" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="stage stage--closing"><div class="s-body"><div class="cl-wrap"><h2 class="cl-title" style="font-size:4.79cqw">结论：增长延续，结构待优化</h2><div class="cl-rule" aria-hidden="true"></div><p class="cl-sub" style="font-size:1.77cqw">9月销量与增速双高，但区域与价格集中度风险需Q4解决</p><ul class="cl-items"><li><i aria-hidden="true"></i><span>区域补量：销售部，10月底前完成华北、…</span></li><li><i aria-hidden="true"></i><span>价格测算：市场分析组，11月中旬出具定…</span></li><li><i aria-hidden="true"></i><span>复盘节奏：管理层月度经营会，跟踪周度销…</span></li></ul></div></div><div class="s-foot s-foot--plain s-foot--dim"><span class="foot-l">商务蓝</span></div></div></section>
+</main>
+<footer class="deck-end">可滚动查看全部 8 页 · 纯静态 HTML 预览，无脚本、无外部资源</footer>
+</body>
+</html>
