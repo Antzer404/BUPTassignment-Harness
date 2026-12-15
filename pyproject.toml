@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miniworkbuddy"
+version = "0.3.0"
+description = "MiniWorkBuddy: 一句话生成 PPT 的本地智能助手（Plan-Execute-Replan 自研主循环）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn>=0.30,<1.0",
+    "httpx>=0.27,<1.0",
+    "python-multipart>=0.0.9",
+    "python-pptx>=1.0,<2.0",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+miniworkbuddy = "miniworkbuddy.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q -m 'not live' --basetemp=.pytest-tmp"
+markers = [
+    "live: 调用真实大模型 API 的冒烟测试（默认跳过，需 -m live 显式运行）",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501", "B008"]

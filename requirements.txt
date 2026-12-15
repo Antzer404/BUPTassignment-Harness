@@ -1,0 +1,12 @@
+# MiniWorkBuddy runtime dependencies
+# Web 框架与 HTTP
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+httpx>=0.27,<1.0
+python-multipart>=0.0.9
+# PPT 生成与数据处理
+python-pptx>=1.0,<2.0
+pandas>=2.2
+openpyxl>=3.1
+# 环境变量
+python-dotenv>=1.0

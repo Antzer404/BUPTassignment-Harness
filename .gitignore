@@ -15,6 +15,13 @@ venv/
 
 # 运行时产物（任务 workspace / trace / 生成的 PPT）
 runs/
+runs_*/
+outputs/
+pytest-of-*/
+.pytest-tmp/
+tmp_*/
+tmp_*.py
+/tmp*/
 *.log
 
 # 系统与编辑器
