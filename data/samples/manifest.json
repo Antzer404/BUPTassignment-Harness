@@ -1,0 +1,34 @@
+{
+  "samples": [
+    {
+      "id": "ev_sales_q3",
+      "name": "2026Q3 新能源汽车销量明细",
+      "kind": "csv",
+      "file": "新能源汽车销量_2026Q3.csv",
+      "rows": 72,
+      "description": "6 个品牌 × 华东/华南/华北/西南 4 个区域 × 2026 年 7-9 月，共 72 行；含销量(辆)、同比增长(%)、均价(万元)。",
+      "suggested_skill": "business-blue",
+      "suggested_prompt": "帮我做一份 2026 年第三季度新能源汽车市场分析汇报，10 页左右，用商务风。"
+    },
+    {
+      "id": "ai_survey",
+      "name": "大学生 AI 工具使用调研数据",
+      "kind": "xlsx",
+      "file": "大学生AI工具使用调研.xlsx",
+      "rows": 0,
+      "description": "452 份有效问卷，5 个工作表：样本概览、使用情况、频次分布、分专业差异、问题与期待。",
+      "suggested_skill": "academic-ink",
+      "suggested_prompt": "帮我做一份大学生 AI 工具使用调研的课程答辩 PPT，12 页，学术风格。"
+    },
+    {
+      "id": "ai_notes",
+      "name": "AI 辅助学习调研笔记",
+      "kind": "md",
+      "file": "AI辅助学习_调研笔记.md",
+      "rows": 0,
+      "description": "访谈与观察笔记：AI 辅助学习的典型用法、误区、访谈摘录与改进建议。",
+      "suggested_skill": "minimal-ink",
+      "suggested_prompt": "帮我做一份 8 页的「如何用 AI 高效学习」主题分享，极简风格，观点鲜明。"
+    }
+  ]
+}
