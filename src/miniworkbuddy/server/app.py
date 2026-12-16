@@ -188,8 +188,7 @@ async def _read_json(request: Request, *, what: str = "请求体", allow_empty: 
 
 
 def _api_key_configured(settings: Settings, *, fake: bool) -> bool:
-    """fake 模式不需要真实 Key，视为已就绪（避免前端误报「未配置 API Key」）。"""
-    return True if fake else bool(settings.llm_api_key)
+    return not fake and bool(settings.llm_api_key)
 
 
 def _session_upload_items(form: Any) -> list[Any]:
@@ -384,7 +383,7 @@ def create_app(
     async def api_health() -> dict[str, Any]:
         fake = manager.mode == "fake"
         if fake:
-            llm_configured = True
+            llm_configured = False
             model = str(getattr(manager.llm, "model", "") or "fake-miniworkbuddy")
         else:
             llm_configured = bool(settings.llm_configured)

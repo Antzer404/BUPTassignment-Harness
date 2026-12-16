@@ -120,8 +120,8 @@ def test_health_skills_samples_and_static(tmp_path: Path) -> None:
         assert data["version"] == __version__ == "1.0.0"
         assert data["mode"] == "fake"
         assert data["model"] == "fake-miniworkbuddy"
-        assert data["llm_configured"] is True
-        assert data["api_key_configured"] is True
+        assert data["llm_configured"] is False
+        assert data["api_key_configured"] is False
         assert data["skills_count"] == 5
         assert data["preview_default"] is True
 

@@ -14,3 +14,28 @@
 @media (prefers-reduced-motion:no-preference) {
   .ym-dialog[open] { animation:modal-in .2s ease-out; }
 }
+#guideBanner { background:#ecf2ff; color:#274082; font-size:13px; padding:9px; border-bottom:1px solid #dce6fb; }
+#guideBanner b { margin-left:8px; color:var(--primary); font-weight:600; }
+#guide, #stylePicker, #materialPicker { width:min(760px,94vw); }
+#guide progress { width:100%; height:7px; accent-color:var(--primary); }
+#preferences label { display:block; margin:16px 0; font-size:14px; }
+#preferences input { accent-color:var(--primary); }
+#preferences hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
+#materialPicker .composer-samples,.ym-dialog .composer-label { display:none; }
+#stylePicker .skill-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:12px 0; }
+#stylePicker .skill-card { padding:12px; gap:10px; min-width:0; }
+#stylePicker .skill-name { white-space:normal; overflow-wrap:anywhere; }
+#stylePicker .skill-desc { display:-webkit-box; max-width:none; font-size:12px; }
+#autoStyle[aria-pressed=true] { color:var(--primary); border-color:var(--primary); }
+#chooseStyle { max-width:165px; overflow:hidden; }
+#emptyState .hero { padding-top:clamp(20px,14vh,160px); }
+#guide .section-note { display:none; }
+@media(max-width:600px) {
+  #guideBanner { font-size:11px; }
+  .ym-dialog { padding:16px; }
+  .topbar-right { gap:3px; }
+  #healthPill { display:none; }
+  #chooseStyle { max-width:105px; }
+  .composer-foot-left .btn { padding:7px; }
+  #guide .prompt-grid, #materialPicker .sample-grid { grid-template-columns:1fr; }
+}

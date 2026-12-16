@@ -90,6 +90,16 @@ async function start() {
     if (i===149) throw Error('本地服务没有响应');
     await delay(200);
   }
+  const prefsFile = path.join(home,'preferences.json');
+  let prefs = {};
+  try { prefs = JSON.parse(fs.readFileSync(prefsFile, 'utf8')); } catch {}
+  ipcMain.on('workspace-defaults', event => { event.returnValue = prefs; });
+  ipcMain.on('workspace-preference', (event, key, value) => {
+    if (event.sender === main?.webContents && ['enterSend','reopen'].includes(key)) {
+      prefs[key] = Boolean(value);
+      fs.writeFileSync(prefsFile, JSON.stringify(prefs));
+    }
+  });
   ipcMain.on('workspace-settings', event => {
     if (event.sender === main?.webContents && event.senderFrame === main.webContents.mainFrame) configure();
   });

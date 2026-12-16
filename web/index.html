@@ -77,6 +77,7 @@
       </div>
     </div>
     <div class="topbar-right">
+      <button class="icon-btn" data-show="preferences" aria-label="设置" title="设置"><svg class="icon"><use href="#i-sliders"></use></svg></button>
       <button class="artifact-toggle" id="btnArtifacts" type="button" aria-controls="artifactsPanel" aria-expanded="true" title="展开 / 收起产物面板">
         <svg class="icon"><use href="#i-panel"></use></svg>
         <span class="artifact-toggle-label">产物</span>
@@ -93,6 +94,7 @@
     </div>
   </header>
 
+  <button id="guideBanner" data-show="guide" hidden>尚未连接真实模型 · 当前仅供离线试做 <b>查看入门教程 →</b></button>
   <div class="app-body">
     <!-- ============ 左侧：会话列表 ============ -->
     <aside class="sidebar" id="sidebar" aria-label="会话列表">
@@ -150,58 +152,6 @@
             </div>
           </div>
 
-          <section class="prompt-section" aria-labelledby="promptHeading">
-            <div class="section-heading">
-              <h2 id="promptHeading">试试这些任务</h2>
-              <span class="section-note">点击卡片即可填入输入框，并自动配好风格与素材</span>
-            </div>
-            <div class="prompt-grid" id="promptGrid">
-              <button type="button" class="prompt-card tone-blue" data-prompt="帮我做一份 2026 年第三季度新能源汽车市场分析汇报，10 页左右，用商务风。" data-skill="business-blue" data-sample="ev_sales_q3">
-                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"></use></svg></span>
-                <span class="prompt-main">
-                  <span class="prompt-tag">市场分析 · 商务蓝 · 10 页</span>
-                  <span class="prompt-text">2026 年第三季度新能源汽车市场分析</span>
-                </span>
-                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
-              </button>
-              <button type="button" class="prompt-card tone-green" data-prompt="帮我做一份关于大学生 AI 工具使用调研的课程答辩 PPT，12 页，学术风格。" data-skill="academic-ink" data-sample="ai_survey">
-                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"></use></svg></span>
-                <span class="prompt-main">
-                  <span class="prompt-tag">课程答辩 · 学术墨绿 · 12 页</span>
-                  <span class="prompt-text">大学生 AI 工具使用调研</span>
-                </span>
-                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
-              </button>
-              <button type="button" class="prompt-card tone-night" data-prompt="帮我做一份 10 页的 AI 学习助手产品路演，科技夜风格，要有数据和对比。" data-skill="tech-night">
-                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-rocket"></use></svg></span>
-                <span class="prompt-main">
-                  <span class="prompt-tag">产品路演 · 科技夜 · 10 页</span>
-                  <span class="prompt-text">AI 学习助手产品路演</span>
-                </span>
-                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
-              </button>
-              <button type="button" class="prompt-card tone-ink" data-prompt="帮我做一份 8 页的「如何用 AI 高效学习」主题分享，极简风格，观点鲜明。" data-skill="minimal-ink" data-sample="ai_notes">
-                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-bulb"></use></svg></span>
-                <span class="prompt-main">
-                  <span class="prompt-tag">观点分享 · 极简墨白 · 8 页</span>
-                  <span class="prompt-text">如何用 AI 高效学习</span>
-                </span>
-                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
-              </button>
-            </div>
-          </section>
-
-          <section class="sample-section" aria-labelledby="sampleHeading">
-            <div class="section-heading">
-              <h2 id="sampleHeading">附带示例数据</h2>
-              <span class="section-note">可选 · Agent 会先读取 / 分析数据再生成内容</span>
-            </div>
-            <div class="sample-grid" id="emptySamples"></div>
-            <p class="sample-hint" id="emptySampleHint" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-              <span id="emptySampleHintText">将附带数据文件，Agent 会读取 / 分析后再规划内容。</span>
-            </p>
-          </section>
         </section>
 
         <!-- 消息流 -->
@@ -242,41 +192,12 @@
           </div>
 
           <label class="sr-only" for="promptInput">描述你想做的 PPT 任务</label>
-          <textarea id="promptInput" rows="1" maxlength="2000" placeholder="描述你想做的 PPT，例如：帮我做一份 2026Q3 新能源汽车市场分析汇报，10 页，商务风……" autocomplete="off" spellcheck="false"></textarea>
-
-          <div class="composer-samples" id="composerSamples" hidden>
-            <span class="composer-label"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg>素材</span>
-            <div class="sample-chips" id="sampleChips" role="group" aria-label="附带示例素材"></div>
-            <span class="composer-sample-hint" id="composerSampleHint" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>将附带数据文件，Agent 会读取 / 分析
-            </span>
-          </div>
-
-          <div class="composer-skillbar">
-            <span class="composer-label"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>风格</span>
-            <div class="skill-list" id="skillList" role="group" aria-label="PPT 风格选择"></div>
-          </div>
-
-          <div class="skill-hint" id="skillHint">
-            <svg class="icon hint-icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
-            <span class="hint-text" id="skillHintText"></span>
-            <button class="skill-fill-btn" id="btnFillExample" type="button" title="把该风格的示例提示词填入输入框">
-              填入示例<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-          </div>
+          <textarea id="promptInput" rows="1" maxlength="2000" placeholder="描述主题、听众、页数或喜欢的风格…" autocomplete="off" spellcheck="false"></textarea>
 
           <div class="composer-foot">
             <div class="composer-foot-left">
-              <details class="advanced" id="advancedBox">
-                <summary><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>高级信息</summary>
-                <div class="advanced-body" id="advancedBody">
-                  <div class="advanced-row"><span>当前模型</span><code id="advModel">—</code></div>
-                  <div class="advanced-row"><span>后端版本</span><code id="advVersion">—</code></div>
-                  <div class="advanced-row"><span>模型服务</span><code id="advBase">—</code></div>
-                  <div class="advanced-row"><span>API Key</span><code id="advKey">—</code></div>
-                </div>
-              </details>
-              <span class="kbd-hint" id="kbdHint"><kbd class="kbd">Enter</kbd> 发送 · <kbd class="kbd">Shift</kbd>+<kbd class="kbd">Enter</kbd> 换行</span>
+              <button class="btn btn-soft" id="chooseStyle" data-show="stylePicker">风格</button>
+              <button class="btn btn-outline" id="chooseMaterial" data-show="materialPicker">素材</button>
             </div>
             <div class="composer-foot-right">
               <span class="run-hint" id="runHint" hidden></span>
@@ -287,7 +208,7 @@
             </div>
           </div>
         </div>
-        <p class="composer-tip">页鸣 会自主规划步骤并调用工具，生成过程与产物均可在页面查看；危险操作会先征求你的确认。</p>
+        <p class="composer-tip">由你决定内容，页鸣负责规划、制作与校验。</p>
       </div>
     </main>
 
@@ -399,5 +320,121 @@
 <script src="/static/rehearsal.js" defer></script>
 <script src="/static/editor.js" defer></script>
 <script src="/static/app.js" defer></script>
+  <dialog id="guide" class="ym-dialog" aria-label="页鸣入门">
+    <form method="dialog"><button class="btn btn-ghost">关闭</button></form>
+    <img src="/static/yeming.svg" alt="" width="40">
+    <h2 id="guideHeading"></h2>
+    <progress id="guideProgress" max="4" value="1"></progress>
+    <p id="guideText"></p>
+    <div class="ym-actions">
+      <button class="btn btn-outline" id="prevTip">上一步</button>
+      <button class="btn btn-primary" id="nextTip">下一步</button>
+      <button class="btn btn-soft" data-config>设置模型</button>
+    </div>
+    <div id="examples">          <section class="prompt-section" aria-labelledby="promptHeading">
+            <div class="section-heading">
+              <h2 id="promptHeading">试试这些任务</h2>
+              <span class="section-note">点击卡片即可填入输入框，并自动配好风格与素材</span>
+            </div>
+            <div class="prompt-grid" id="promptGrid">
+              <button type="button" class="prompt-card tone-blue" data-prompt="帮我做一份 2026 年第三季度新能源汽车市场分析汇报，10 页左右，用商务风。" data-skill="business-blue" data-sample="ev_sales_q3">
+                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"></use></svg></span>
+                <span class="prompt-main">
+                  <span class="prompt-tag">市场分析 · 商务蓝 · 10 页</span>
+                  <span class="prompt-text">2026 年第三季度新能源汽车市场分析</span>
+                </span>
+                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+              </button>
+              <button type="button" class="prompt-card tone-green" data-prompt="帮我做一份关于大学生 AI 工具使用调研的课程答辩 PPT，12 页，学术风格。" data-skill="academic-ink" data-sample="ai_survey">
+                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"></use></svg></span>
+                <span class="prompt-main">
+                  <span class="prompt-tag">课程答辩 · 学术墨绿 · 12 页</span>
+                  <span class="prompt-text">大学生 AI 工具使用调研</span>
+                </span>
+                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+              </button>
+              <button type="button" class="prompt-card tone-night" data-prompt="帮我做一份 10 页的 AI 学习助手产品路演，科技夜风格，要有数据和对比。" data-skill="tech-night">
+                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-rocket"></use></svg></span>
+                <span class="prompt-main">
+                  <span class="prompt-tag">产品路演 · 科技夜 · 10 页</span>
+                  <span class="prompt-text">AI 学习助手产品路演</span>
+                </span>
+                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+              </button>
+              <button type="button" class="prompt-card tone-ink" data-prompt="帮我做一份 8 页的「如何用 AI 高效学习」主题分享，极简风格，观点鲜明。" data-skill="minimal-ink" data-sample="ai_notes">
+                <span class="prompt-icon" aria-hidden="true"><svg class="icon"><use href="#i-bulb"></use></svg></span>
+                <span class="prompt-main">
+                  <span class="prompt-tag">观点分享 · 极简墨白 · 8 页</span>
+                  <span class="prompt-text">如何用 AI 高效学习</span>
+                </span>
+                <span class="prompt-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+              </button>
+            </div>
+          </section>
+
+</div>
+  </dialog>
+  <dialog id="preferences" class="ym-dialog" aria-label="工作台设置">
+    <form method="dialog"><button class="btn btn-ghost">关闭</button></form>
+    <h2>工作台设置</h2>
+    <p id="modelInfo"></p>
+    <div class="ym-actions">
+      <button class="btn btn-primary" data-config>模型与高级设置</button>
+      <button class="btn btn-outline" id="openWorks">打开作品目录</button>
+    </div>
+    <p id="sourceConfig" hidden>源码模式请在项目 .env 配置 LLM_API_KEY、LLM_MODEL、LLM_BASE_URL。移除 --fake 参数后重启。桌面版可直接在此配置。</p>
+    <hr>
+    <label><input id="enterSend" type="checkbox" checked> 按 Enter 发送，Shift + Enter 换行</label>
+    <label><input id="reopen" type="checkbox" checked> 启动时打开最近会话</label>
+    <div class="ym-actions">
+      <button class="btn btn-soft" data-show="stylePicker">技能库</button>
+      <button class="btn btn-soft" data-show="guide">使用教程</button>
+    </div>
+  </dialog>
+  <dialog id="materialPicker" class="ym-dialog" aria-label="选择素材">
+    <form method="dialog"><button class="btn btn-primary">完成</button></form>
+    <h2>选择素材</h2>
+              <section class="sample-section" aria-labelledby="sampleHeading">
+            <div class="section-heading">
+              <h2 id="sampleHeading">附带示例数据</h2>
+              <span class="section-note">可选 · Agent 会先读取 / 分析数据再生成内容</span>
+            </div>
+            <div class="sample-grid" id="emptySamples"></div>
+            <p class="sample-hint" id="emptySampleHint" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span id="emptySampleHintText">将附带数据文件，Agent 会读取 / 分析后再规划内容。</span>
+            </p>
+          </section>
+          <div class="composer-samples" id="composerSamples" hidden>
+            <span class="composer-label"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg>素材</span>
+            <div class="sample-chips" id="sampleChips" role="group" aria-label="附带示例素材"></div>
+            <span class="composer-sample-hint" id="composerSampleHint" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>将附带数据文件，Agent 会读取 / 分析
+            </span>
+          </div>
+
+
+  </dialog>
+  <dialog id="stylePicker" class="ym-dialog" aria-label="风格与技能">
+    <form method="dialog"><button class="btn btn-primary">完成</button></form>
+    <h2>风格与技能</h2>
+    <p>选择技能，或在任务中直接描述你想要的风格。</p>
+    <button id="autoStyle" class="btn btn-outline">自动匹配</button>
+              <div class="composer-skillbar">
+            <span class="composer-label"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>风格</span>
+            <div class="skill-list" id="skillList" role="group" aria-label="PPT 风格选择"></div>
+          </div>
+
+          <div class="skill-hint" id="skillHint">
+            <svg class="icon hint-icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
+            <span class="hint-text" id="skillHintText"></span>
+            <button class="skill-fill-btn" id="btnFillExample" type="button" title="把该风格的示例提示词填入输入框">
+              填入示例<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+
+
+    <div id="skillActions"></div>
+  </dialog>
 </body>
 </html>

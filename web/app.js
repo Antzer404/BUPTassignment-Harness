@@ -502,21 +502,6 @@
    * 6. 数据加载
    * ====================================================================== */
 
-  function setAdvanced(health) {
-    const model = $('advModel'), version = $('advVersion'), base = $('advBase'), key = $('advKey');
-    if (model) model.textContent = health ? (health.model || '—') : '—';
-    if (version) version.textContent = health ? (health.version || '—') : '—';
-    if (base) base.textContent = health ? (health.base_url || '—') : '—';
-    if (key) {
-      if (!health) key.textContent = '—';
-      else {
-        const keyOk = health.api_key_configured !== false;
-        const llmOk = health.llm_configured !== false;
-        key.textContent = `${keyOk ? '已配置' : '未配置'}${llmOk ? '' : ' · LLM 未启用'}`;
-      }
-    }
-  }
-
   function renderHealth() {
     const pill = $('healthPill');
     const text = $('healthText');
@@ -527,12 +512,17 @@
       pill.classList.add('is-error');
       text.textContent = '后端未连接';
       pill.title = '无法连接后端服务，点击重试';
-      setAdvanced(null);
+
       return;
     }
     const keyOk = health.api_key_configured !== false;
     const llmOk = health.llm_configured !== false;
-    if (!keyOk || !llmOk) {
+    $('guideBanner').hidden = health.mode !== 'fake' && keyOk && llmOk;
+    if (health.mode === 'fake') {
+      pill.classList.add('is-warn');
+      text.textContent = '离线演示';
+      pill.title = '使用模拟内容，点击查看教程';
+    } else if (!keyOk || !llmOk) {
       pill.classList.add('is-warn');
       text.textContent = '未配置 API Key';
       pill.title = '后端已连接，但尚未配置 API Key（或 LLM 未启用），任务可能无法调用模型。点击重新检测。';
@@ -541,7 +531,7 @@
       text.textContent = `已连接 · ${health.model || '模型就绪'}`;
       pill.title = `后端已连接：${health.model || '未知模型'} · v${health.version || '?'} · 点击重新检测`;
     }
-    setAdvanced(health);
+    updateComposer();
   }
 
   async function loadHealth(options) {
@@ -711,7 +701,7 @@
     sendBtn.disabled = !canSend;
     sendBtn.classList.toggle('is-loading', sending);
     sendBtn.setAttribute('aria-busy', sending ? 'true' : 'false');
-    if (label) label.textContent = sending ? '提交中…' : '生成 PPT';
+    if (label) label.textContent = sending ? '提交中…' : state.health?.mode === 'fake' ? '离线试做' : '生成 PPT';
     if (runHint) {
       if (sending) {
         runHint.hidden = false;
@@ -733,7 +723,7 @@
     const list = $('skillList');
     if (!list) return;
     const focusKey = captureFocusKey();
-    const current = currentSkillId();
+    const current = state.selectedSkillId;
     list.innerHTML = state.skills.map((s) => {
       const sel = s.id === current;
       const c = skillColors(s);
@@ -747,6 +737,9 @@
 
   function renderSkillHint() {
     const skill = currentSkill();
+    $('chooseStyle').textContent = state.selectedSkillId ? '风格 · ' + skill.name : '风格';
+    $('autoStyle').setAttribute('aria-pressed', String(!state.selectedSkillId));
+    $('skillHint').hidden = !state.selectedSkillId;
     const text = $('skillHintText');
     const btn = $('btnFillExample');
     const hint = $('skillHint');
@@ -861,6 +854,7 @@
         hintText.textContent = `已选 ${selected.length} 个素材：${selected.map((s) => s.name).join('、')}。将附带数据文件，Agent 会先读取 / 分析后再规划内容。`;
       }
     }
+    $('chooseMaterial').textContent = selected.length ? '素材 · ' + selected.length : '素材';
     const composerHint = $('composerSampleHint');
     if (composerHint) composerHint.hidden = selected.length === 0;
 
@@ -3374,7 +3368,7 @@
     }
     if (state.sessionLoading || state.sessionError) return;
 
-    const skillId = theme || currentSkillId();
+    const skillId = theme || state.selectedSkillId || null;
     const sampleIds = edit ? [] : Array.from(state.selectedSampleIds);
     const sampleNames = sampleIds.map((id) => {
       const s = sampleById(id);
@@ -3850,7 +3844,61 @@
     }
   }
 
+  const tutorial = [
+    ['从一句话开始','写清主题、听众和页数。下面的示例只在你点击后填入。未配置密钥时，离线试做将使用模拟内容，不会请求真实模型。'],
+    ['选择素材与风格','点「素材」选择示例数据，点「风格」匹配或创建技能。自由描述语气、配色与结构，生成前可随时更换。'],
+    ['查看执行与修复','生成后展开步骤，查看读表、计算、渲染和校验过程。遇到需要确认的操作时，可批准或拒绝。'],
+    ['编辑、排练与交付','从最新成品进入编辑文稿，拖动排序或重新生成单页。排练时可分配时间、下载讲稿。历史成品可在会话内查看，暂时不用的会话可以归档。']
+  ];
+  function bindWorkspace() {
+    let tip = 0;
+    function renderTip(n) {
+      tip = n;
+      $('guideHeading').textContent = tutorial[n][0];
+      $('guideText').textContent = tutorial[n][1];
+      $('guideProgress').value = n+1;
+      $('prevTip').disabled = n === 0;
+      $('nextTip').textContent = n === tutorial.length-1 ? '开始创作' : '下一步';
+      $('examples').hidden = n !== 0;
+    }
+    $('prevTip').onclick = () => renderTip(tip-1);
+    $('nextTip').onclick = () => {
+      if (tip < tutorial.length-1) renderTip(tip+1);
+      else { $('guide').close(); focusInput(); }
+    };
+    function open(id) {
+      for (const modal of document.querySelectorAll('.ym-dialog[open]')) modal.close();
+      if (id === 'guide') renderTip(0);
+      if (id === 'preferences') {
+        const h = state.health;
+        $('modelInfo').textContent = h ? `页鸣 v${h.version} · ${h.mode === 'fake' ? '离线演示' : h.model}` : '正在连接';
+        $('sourceConfig').hidden = !!window.yeming;
+        $('openWorks').hidden = !window.yeming;
+      }
+      $(id).showModal();
+    }
+    for (const modal of document.querySelectorAll('.ym-dialog')) modal.onkeydown = event => event.stopPropagation();
+    for (const button of document.querySelectorAll('[data-show]')) button.onclick = () => open(button.dataset.show);
+    for (const button of document.querySelectorAll('[data-config]')) button.onclick = () => {
+      if (!window.yeming) return open('preferences');
+      if (currentRunningTask()) return alert('请先等待任务结束再修改模型设置');
+      button.closest('dialog').close();
+      window.yeming.settings();
+    };
+    $('openWorks').onclick = () => window.yeming?.files();
+    for (const id of ['enterSend','reopen']) {
+      const box = $(id);
+      box.checked = window.yeming ? window.yeming.defaults[id] !== false : localStorage.getItem(id) !== 'false';
+      box.onchange = () => window.yeming ? window.yeming.preference(id, box.checked) : localStorage.setItem(id, String(box.checked));
+    }
+    $('autoStyle').onclick = () => {
+      state.selectedSkillId = null;
+      renderSkills();
+      renderSkillHint();
+    };
+  }
   function bindEvents() {
+    bindWorkspace();
     document.querySelectorAll('[data-folder]').forEach(b => b.onclick = () => chooseFolder(b.dataset.folder));
     // 全局委托
     document.addEventListener('click', onDocumentClick);
@@ -3864,7 +3912,7 @@
     if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebarDrawer);
 
     const healthPill = $('healthPill');
-    if (healthPill) healthPill.addEventListener('click', onHealthClick);
+    if (healthPill) healthPill.onclick = () => state.health?.mode === 'fake' ? $('guideBanner').click() : onHealthClick();
 
     const btnNewSession = $('btnNewSession');
     if (btnNewSession) btnNewSession.addEventListener('click', createNewSession);
@@ -3892,7 +3940,7 @@
     if (promptGrid) {
       promptGrid.addEventListener('click', (event) => {
         const card = event.target.closest ? event.target.closest('.prompt-card') : null;
-        if (card) applyPromptCard(card);
+        if (card) { $('guide').close(); applyPromptCard(card); }
       });
     }
 
@@ -3907,7 +3955,7 @@
       input.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter') return;
         if (event.isComposing || event.keyCode === 229) return;
-        if (event.shiftKey) return;
+        if (event.shiftKey || !$('enterSend').checked) return;
         event.preventDefault();
         const running = currentRunningTask();
         if (running) {
@@ -3929,7 +3977,7 @@
     const sendBtn = $('sendBtn');
     if (sendBtn) sendBtn.addEventListener('click', () => sendTask());
     const btnFillExample = $('btnFillExample');
-    if (btnFillExample) btnFillExample.addEventListener('click', () => fillExample(null));
+    if (btnFillExample) btnFillExample.addEventListener('click', () => { $('stylePicker').close(); fillExample(null); });
 
     // 主区错误 / 空会话恢复
     const btnRetrySession = $('btnRetrySession');
@@ -4080,7 +4128,7 @@
       // 404 时 openSession 已清空 activeSessionId；其他错误保留错误界面
       if (state.activeSessionId) return;
     }
-    const first = state.sessions.find(s => (s.folder || 'active') === 'active');
+    const first = $('reopen').checked && state.sessions.find(s => (s.folder || 'active') === 'active');
     if (first && first.id) {
       await openSession(first.id, { quiet: true });
     } else {
