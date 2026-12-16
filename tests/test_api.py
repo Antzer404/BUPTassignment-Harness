@@ -559,3 +559,16 @@ def test_editor_revision(tmp_path: Path) -> None:
         assert saved[1] == original[1]
         assert deck(first)[1] == original
         assert client.post("/api/tasks", json=payload).status_code == 409
+
+
+def test_rewrite_proposal(tmp_path: Path) -> None:
+    app, _ = _app(tmp_path)
+    with TestClient(app) as client:
+        slide = {"title": "调研", "layout": "bullets", "bullets": ["样本"], "notes": "介绍"}
+        body = {"slide": slide, "instruction": "简洁"}
+        result = client.post("/api/editor/rewrite", json=body).json()
+        assert result["offline"] and "简洁" in result["proposal"]["bullets"][0]
+        slide["layout"] = "chart"
+        assert set(client.post("/api/editor/rewrite", json=body).json()["proposal"]) == {"title", "notes"}
+        body["instruction"] = " "
+        assert client.post("/api/editor/rewrite", json=body).status_code == 400

@@ -27,6 +27,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .. import __version__
 from ..config import Settings
 from ..core.clock import now_iso
+from ..core.editor import rewrite_slide
 from ..core.errors import BadRequest, NotFound, ServiceError
 from ..core.events import TERMINAL_EVENTS, format_sse
 from ..core.manager import TERMINAL_STATUSES, TaskManager
@@ -491,6 +492,12 @@ def create_app(
             edit=data.get("edit"),
         )
         return UTF8JSONResponse({"task": task}, status_code=202)
+
+    @app.post("/api/editor/rewrite")
+    async def api_rewrite(request: Request) -> dict[str, Any]:
+        body = await _read_json(request)
+        proposal = await asyncio.to_thread(rewrite_slide, manager, body)
+        return {"proposal": proposal, "offline": manager.mode == "fake"}
 
     @app.get("/api/tasks/{tid}")
     async def api_get_task(tid: str) -> dict[str, Any]:

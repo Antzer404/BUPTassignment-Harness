@@ -61,3 +61,43 @@ def edit_deck(store, session, edit):
         slides.append(slide)
     deck.update(title=slides[0]["title"], slides=slides)
     return deck
+
+
+def rewrite_slide(manager, body):
+    """Produce a proposal only. Never mutate session state on this route."""
+    if not isinstance(body, dict) or not isinstance(body.get("slide"), dict):
+        raise BadRequest("请先选择一页")
+    request = field(body.get("instruction"), 500)
+    slide = body["slide"]
+    title = field(slide.get("title"), 160)
+    notes = field(slide.get("notes", ""), 4000, False)
+    key = (
+        {"agenda": "items", "bullets": "bullets"}.get(slide.get("layout"))
+        if isinstance(slide.get("layout"), str)
+        else None
+    )
+    current = {"title": title, "notes": notes}
+    if key:
+        current[key] = lines(slide.get(key))
+    if manager.mode == "fake":
+        result = {"title": f"{title[:70]} · {request[:18]}", "notes": f"围绕“{request}”展开。{notes}"[:4000]}
+        if key:
+            result[key] = [f"{request[:18]}：{line}"[:300] for line in current[key]]
+        return result
+    messages = [
+        {
+            "role": "system",
+            "content": "按要求重写单页，保持原意和数据，不补造事实。仅返回与原稿同字段的 JSON 对象。标题不超过40字，讲稿不超过400字，列表如有则为1至6个短句。",
+        },
+        {"role": "user", "content": json.dumps({"要求": request, "原稿": current}, ensure_ascii=False)},
+    ]
+    try:
+        raw, _ = manager.llm.chat_json(messages, purpose="rewrite_slide")
+    except Exception as exc:
+        raise BadRequest("模型未能生成候选页，请检查模型配置后重试") from exc
+    if not isinstance(raw, dict):
+        raise BadRequest("模型返回格式错误，请重试")
+    result = {"title": field(raw.get("title"), 160), "notes": field(raw.get("notes"), 4000)}
+    if key:
+        result[key] = lines(raw.get(key))
+    return result
