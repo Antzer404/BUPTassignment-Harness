@@ -19,7 +19,7 @@ window.openDeckEditor = async function (base, api, save) {
         <section class="ed-paper">
           <label>页面标题<input data-title maxlength="160"></label>
           <label data-list>每行一项<textarea data-items rows="5"></textarea></label>
-          <p data-hint></p>
+          <div class="ed-tools"><p data-hint></p><button class="btn btn-soft" data-rewrite>✦ 单页重新生成</button></div>
         </section>
         <label>演讲备注<textarea data-notes rows="3" maxlength="4000"></textarea></label>
       </main>
@@ -160,6 +160,69 @@ window.openDeckEditor = async function (base, api, save) {
       rows = prior.rows;
       changed();
       show(prior.index);
+    };
+    $('[data-rewrite]').onclick = () => {
+      const row = rows[index];
+      const panel = document.createElement('dialog');
+      panel.className = 'rewrite-panel';
+      panel.setAttribute('aria-label', '单页重新生成');
+      panel.innerHTML = `
+        <h2>重新生成第 ${index + 1} 页</h2>
+        <p>仅提交本页标题、备注及可编辑列表。保留图表、数据与版式。</p>
+        <textarea maxlength="500" rows="2" placeholder="例如：压缩成三个重点，面向非专业听众" aria-label="改写要求"></textarea>
+        <div class="compare"><section><b>当前内容</b><pre></pre></section>
+          <section><b>候选内容</b><pre>填写要求后生成候选页</pre></section></div>
+        <p role="status"></p>
+        <footer><button class="btn btn-ghost" data-dismiss>取消</button>
+          <button class="btn btn-soft" data-generate>生成候选</button>
+          <button class="btn btn-primary" data-apply disabled>应用到本页</button></footer>`;
+      dialog.append(panel);
+      const find = selector => panel.querySelector(selector);
+      const [before, after] = panel.querySelectorAll('pre');
+      const format = value => [value.title, ...(value[key(row)] || []), value.notes].filter(Boolean).join('\n\n');
+      const input = find('textarea');
+      const generate = find('[data-generate]');
+      const apply = find('[data-apply]');
+      const info = find('[role=status]');
+      let proposal;
+      before.textContent = format(row);
+      panel.onclose = () => panel.remove();
+      panel.oncancel = event => event.stopPropagation();
+      find('[data-dismiss]').onclick = () => panel.close();
+      input.oninput = () => {
+        apply.disabled = true;
+        info.textContent = '';
+        after.textContent = '填写要求后生成候选页';
+      };
+      generate.onclick = async () => {
+        const instruction = input.value.trim();
+        if (!instruction) { input.focus(); info.textContent = '请填写改写要求'; return; }
+        apply.disabled = generate.disabled = input.disabled = true;
+        info.textContent = '正在生成候选页…';
+        after.textContent = '';
+        panel.setAttribute('aria-busy', 'true');
+        try {
+          const result = await api.request('/api/editor/rewrite', {method:'POST', body:{slide:row, instruction}});
+          if (!panel.open) return;
+          proposal = result.proposal;
+          after.textContent = format(proposal);
+          info.textContent = result.offline ? '离线演示 · 模拟改写结果' : '仅应用后才会更新草稿';
+          apply.disabled = false;
+        } catch (error) { info.textContent = error.message; }
+        finally {
+          panel.removeAttribute('aria-busy');
+          generate.disabled = input.disabled = false;
+        }
+      };
+      apply.onclick = () => {
+        snapshot();
+        Object.assign(row, proposal);
+        panel.close();
+        show(index);
+        status('已替换本页 · 可撤销');
+      };
+      panel.showModal();
+      input.focus();
     };
     function lock(value) {
       busy = value;
