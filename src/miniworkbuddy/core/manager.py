@@ -251,6 +251,8 @@ class TaskManager:
 
         if session.get("folder") == "trash":
             raise Conflict("请先恢复会话")
+        if self._has_active_for_session(sid):
+            raise Conflict("任务运行中，请稍后上传")
         items = list(uploads or [])
         if not items:
             raise BadRequest("未收到上传文件")

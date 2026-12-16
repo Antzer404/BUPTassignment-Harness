@@ -47,3 +47,7 @@
 #newPack input[type=number] { width:60px; }
 #newPack input[name=name],#newPack textarea { display:block; width:100%; margin:6px 0 12px; resize:vertical; }
 #libraryStatus { color:var(--primary); }
+.upload-zone { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:18px; border:1px dashed var(--primary-200); background:var(--primary-50); border-radius:12px; color:var(--primary); font-size:14px; }
+.upload-zone input { max-width:100%; font-size:13px; }
+.upload-zone input::file-selector-button { background:white; border:1px solid var(--line); border-radius:8px; padding:8px; cursor:pointer; }
+#materialPicker #uploadStatus { color:var(--primary); }

@@ -395,6 +395,11 @@
   <dialog id="materialPicker" class="ym-dialog" aria-label="选择素材">
     <form method="dialog"><button class="btn btn-primary">完成</button></form>
     <h2>选择素材</h2>
+    <label class="upload-zone">添加本地文件
+      <input id="inputFiles" type="file" multiple accept=".csv,.xlsx,.md,.txt,.json">
+    </label>
+    <p>支持 CSV、XLSX、Markdown、TXT 和 JSON。文件会留在本会话，使用在线模型时部分内容可能发送给模型服务。</p>
+    <p id="attachedFiles"></p><p id="uploadStatus" role="status"></p>
               <section class="sample-section" aria-labelledby="sampleHeading">
             <div class="section-heading">
               <h2 id="sampleHeading">附带示例数据</h2>

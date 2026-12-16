@@ -687,7 +687,14 @@
     return null;
   }
 
+  function updateMaterialCount() {
+    const names = new Set((state.session?.files || []).map(f => f.name));
+    for (const id of state.selectedSampleIds) names.add(sampleById(id)?.file || id);
+    $('chooseMaterial').textContent = names.size ? '素材 · ' + names.size : '素材';
+  }
+
   function updateComposer() {
+    updateMaterialCount();
     const input = $('promptInput');
     const sendBtn = $('sendBtn');
     const label = $('sendLabel');
@@ -856,7 +863,7 @@
         hintText.textContent = `已选 ${selected.length} 个素材：${selected.map((s) => s.name).join('、')}。将附带数据文件，Agent 会先读取 / 分析后再规划内容。`;
       }
     }
-    $('chooseMaterial').textContent = selected.length ? '素材 · ' + selected.length : '素材';
+    updateMaterialCount();
     const composerHint = $('composerSampleHint');
     if (composerHint) composerHint.hidden = selected.length === 0;
 
@@ -2062,6 +2069,7 @@
         actions.push(`<button type="button" class="btn btn-soft" data-edit="${esc(deck.id)}" data-theme="${esc(ts.skillId || '')}">${icon('i-edit')}编辑文稿</button>`);
       }
       if (deck) actions.push(`<button type="button" class="btn btn-soft" data-rehearse="${rawUrl(deck)}">${icon('i-clock')}演讲排练</button>`);
+      actions.push(`<a class="btn btn-ghost" href="/api/tasks/${encodeURIComponent(ts.id)}/record" download>${icon('i-download')}执行记录</a>`);
       if (arts.length) actions.push(`<button type="button" class="btn btn-ghost" data-action="open-artifacts">${icon('i-panel')}查看全部产物</button>`);
       actions.push(`<button type="button" class="btn btn-ghost" data-action="copy-summary" data-task-id="${esc(ts.id)}" data-focus-key="copy-${esc(ts.id)}">${icon('i-copy')}复制总结</button>`);
       return `<div class="task-result is-success">
@@ -3846,13 +3854,54 @@
     }
   }
 
+  function showInputs() {
+    const files = state.session?.files || [];
+    $('attachedFiles').textContent = files.length ? '会话文件 · ' + files.map(f => f.name).join('、') : '';
+    $('uploadStatus').textContent = '';
+  }
+
+  async function uploadInputs(event) {
+    const files = Array.from(event.target.files);
+    event.target.value = '';
+    if (!files.length) return;
+    const status = $('uploadStatus');
+    if (files.length > 8 || files.some(f => f.size > 20 * 1024 * 1024)) {
+      status.textContent = '每次最多 8 个文件，每个不超过 20 MB';
+      return;
+    }
+    if (currentRunningTask()) { status.textContent = '请等待本次任务完成'; return; }
+    event.target.disabled = true;
+    try {
+      if (!state.activeSessionId) await createNewSession();
+      const sid = state.activeSessionId;
+      if (!sid || !state.session) throw Error('请先创建会话');
+      if (files.some(f => state.session.files?.some(item => item.name === f.name))
+          && !confirm('会话中存在同名文件，是否替换会话中的副本？')) return;
+      const body = new FormData();
+      files.forEach(f => body.append('file', f));
+      status.textContent = '正在导入…';
+      const response = await fetch('/api/sessions/' + encodeURIComponent(sid) + '/files', {method:'POST',body});
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error?.message || '文件导入失败');
+      if (sid !== state.activeSessionId) return;
+      const byName = new Map((state.session.files || []).map(f => [f.name,f]));
+      result.files.forEach(f => byName.set(f.name,f));
+      state.session.files = Array.from(byName.values());
+      showInputs();
+      updateComposer();
+      status.textContent = '已加入当前会话。请在任务中说明如何使用这些资料。';
+    } catch (error) { status.textContent = error.message; }
+    finally { event.target.disabled = false; }
+  }
+
   const tutorial = [
     ['从一句话开始','写清主题、听众和页数。下面的示例只在你点击后填入。未配置密钥时，离线试做将使用模拟内容，不会请求真实模型。'],
-    ['选择素材与风格','点「素材」选择示例数据，点「风格」匹配或创建技能。自由描述语气、配色与结构，生成前可随时更换。'],
+    ['选择素材与风格','点「素材」上传文件或选择示例数据，点「风格」匹配或创建技能。自由描述语气、配色与结构，生成前可随时更换。'],
     ['查看执行与修复','生成后展开步骤，查看读表、计算、渲染和校验过程。遇到需要确认的操作时，可批准或拒绝。'],
     ['编辑、排练与交付','从最新成品进入编辑文稿，拖动排序或重新生成单页。排练时可分配时间、下载讲稿。历史成品可在会话内查看，暂时不用的会话可以归档。']
   ];
   function bindWorkspace() {
+    $('inputFiles').onchange = uploadInputs;
     let tip = 0;
     function renderTip(n) {
       tip = n;
@@ -3871,6 +3920,7 @@
     function open(id) {
       for (const modal of document.querySelectorAll('.ym-dialog[open]')) modal.close();
       if (id === 'guide') renderTip(0);
+      if (id === 'materialPicker') showInputs();
       if (id === 'preferences') {
         const h = state.health;
         $('modelInfo').textContent = h ? `页鸣 v${h.version} · ${h.mode === 'fake' ? '离线演示' : h.model}` : '正在连接';

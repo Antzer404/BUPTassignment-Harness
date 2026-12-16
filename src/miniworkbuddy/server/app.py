@@ -544,6 +544,20 @@ def create_app(
             raise NotFound("任务不存在")
         return {"task": task}
 
+    @app.get("/api/tasks/{tid}/record")
+    async def task_record(tid: str) -> Response:
+        task = manager.get_task(tid)
+        if not task:
+            raise NotFound("任务不存在")
+        keys = ("id", "title", "status", "mode", "skill_id", "duration_ms", "slide_count", "replans",
+                "repair_rounds", "validation", "created_at", "finished_at")
+        record = {key: task.get(key) for key in keys}
+        fields = ("id", "tool", "title", "purpose", "status", "duration_ms", "attempts", "summary")
+        record["steps"] = [{field: step.get(field) for field in fields} for step in task.get("steps", [])]
+        record["files"] = [a["filename"] for a in task.get("artifacts", [])]
+        return Response(json.dumps(record, ensure_ascii=False, indent=2), media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="{task["id"]}-record.json"'})
+
     @app.get("/api/tasks/{tid}/events")
     async def api_task_events(tid: str, request: Request) -> Response:
         raw_after = request.query_params.get("after", "0")
