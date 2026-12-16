@@ -164,9 +164,12 @@ class _TaskRun:
         self._save_state()
         try:
             self.runtime.check_cancelled()
-            await self._make_plan()
-            await self._run_plan()
-            await self._repair_loop()
+            if self.task.get("edited_deck"):
+                await self._render_edit(self.task.pop("edited_deck"))
+            else:
+                await self._make_plan()
+                await self._run_plan()
+                await self._repair_loop()
             self._ensure_deliverable()
             await self._finalize_completed()
         except TaskCancelled:
@@ -493,6 +496,27 @@ class _TaskRun:
                 self.ctx.skill = chosen
             self.task["skill_id"] = chosen.id
 
+        self._publish_plan(plan, source)
+
+    async def _render_edit(self, deck):
+        self.state["deck"] = deck
+        steps = [
+            {"id": f"edit{i}", "tool": tool, "title": title, "args": {}, "purpose": title}
+            for i, (tool, title) in enumerate([
+                ("render_pptx", "按编辑大纲生成 PPTX"),
+                ("render_preview", "刷新网页预览"),
+                ("validate_deck", "校验编辑版本"),
+            ], 1)
+        ]
+        self._publish_plan({"intent": "revise", "title": deck["title"], "steps": steps,
+                            "slide_count": len(deck["slides"]), "summary": "保存手动编辑版本"}, "editor")
+        while self.pending:
+            self.runtime.check_cancelled()
+            outcome = await self._run_step(self.pending.pop(0))
+            if outcome["status"] != "done":
+                raise TaskFailed(outcome.get("error") or "编辑版本生成失败", code="edit_failed")
+
+    def _publish_plan(self, plan, source):
         self.plan = plan
         public = public_steps(plan.get("steps") or [])
         self.task["plan"] = {
@@ -1010,15 +1034,18 @@ class _TaskRun:
             "error": "",
         }
         summary = ""
-        try:
-            text, _result = await self.llm.chat_text(
-                summary_messages(payload), temperature=0.5, max_tokens=512, purpose="summary"
-            )
-            summary = " ".join(str(text or "").split())
-        except TaskCancelled:
-            raise
-        except Exception as exc:
-            self.trace.record("summary.failed", error=str(exc))
+        if self.task["plan"].get("source") == "editor":
+            summary = f"已保存 {slide_count} 页编辑稿，并更新预览、讲稿和 PPTX。"
+        else:
+            try:
+                text, _result = await self.llm.chat_text(
+                    summary_messages(payload), temperature=0.5, max_tokens=512, purpose="summary"
+                )
+                summary = " ".join(str(text or "").split())
+            except TaskCancelled:
+                raise
+            except Exception as exc:
+                self.trace.record("summary.failed", error=str(exc))
         if not summary:
             summary = self._fallback_summary(deck_title, slide_count, payload["files"], payload)
 

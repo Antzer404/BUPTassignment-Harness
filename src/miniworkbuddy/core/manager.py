@@ -29,6 +29,7 @@ from ..config import Settings
 from ..schema import DEFAULT_SKILL_ID
 from ..skills.loader import Skill, SkillRegistry
 from .clock import new_id, now_iso
+from .editor import edit_deck
 from .errors import BadRequest, Conflict, NotFound, TooLarge
 from .events import TERMINAL_EVENTS, EventBus
 from .executor import TaskExecutor
@@ -350,6 +351,7 @@ class TaskManager:
         session_id: str | None = None,
         skill_id: str | None = None,
         sample_ids: list[str] | None = None,
+        edit: dict | None = None,
     ) -> dict[str, Any]:
         """创建任务并异步启动执行。
 
@@ -374,6 +376,7 @@ class TaskManager:
             if self._has_active_for_session(session["id"]):
                 raise Conflict("该会话已有任务在执行")
 
+        edited = edit_deck(self.store, session, edit) if edit is not None else None
         chosen_samples = self._resolve_samples(sample_ids)
         chosen_skill = self._pick_skill(skill_id, chosen_samples)
         skill = self.skills.get(chosen_skill)
@@ -401,6 +404,7 @@ class TaskManager:
             "id": tid,
             "session_id": sid,
             "instruction": text,
+            **({"edited_deck": edited} if edited else {}),
             "status": "queued",
             "skill_id": chosen_skill,
             "created_at": now,

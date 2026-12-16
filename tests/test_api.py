@@ -527,3 +527,35 @@ def test_cancel_running_task(tmp_path: Path) -> None:
         assert detail["version"] == 0
         assert [m["role"] for m in detail["messages"]] == ["user"]
         assert detail["tasks"][0]["status"] == "cancelled"
+
+
+def test_editor_revision(tmp_path: Path) -> None:
+    app, _ = _app(tmp_path)
+    with TestClient(app) as client:
+        task = client.post("/api/tasks", json={"instruction": "校园生活，6 页"}).json()["task"]
+        first = _wait_task(client, task["id"])
+
+        def deck(result):
+            art = next(a for a in result["artifacts"] if a["kind"] == "deck")
+            return art["id"], client.get(f"/api/artifacts/{art['id']}/raw").json()["slides"]
+
+        base, original = deck(first)
+        rows = [dict(s, source=i) for i, s in enumerate(original)]
+        rows[0]["title"] = "编辑版"
+        rows.pop(2)
+        rows.insert(-1, {"title": "补充", "bullets": ["新内容"], "notes": "讲稿"})
+        payload = {"instruction": "保存编辑", "session_id": task["session_id"],
+                   "edit": {"base": base, "slides": rows}}
+        rows[1]["source"] = 0
+        assert client.post("/api/tasks", json=payload).status_code == 400
+        rows[1]["source"] = 1
+        resp = client.post("/api/tasks", json=payload)
+        assert resp.status_code == 202, resp.text
+        done = _wait_task(client, resp.json()["task"]["id"])
+        assert done["status"] == "completed", done["error"]
+        _, saved = deck(done)
+        assert saved[0]["title"] == "编辑版"
+        assert saved[-2]["bullets"] == ["新内容"]
+        assert saved[1] == original[1]
+        assert deck(first)[1] == original
+        assert client.post("/api/tasks", json=payload).status_code == 409

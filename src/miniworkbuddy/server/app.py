@@ -488,6 +488,7 @@ def create_app(
             session_id=session_id,
             skill_id=skill_id,
             sample_ids=sample_ids,
+            edit=data.get("edit"),
         )
         return UTF8JSONResponse({"task": task}, status_code=202)
 
