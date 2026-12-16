@@ -1,4 +1,5 @@
 """Desktop-only sidecar. The parent sends configuration through a private pipe."""
+
 import json
 import secrets
 import socket
@@ -16,13 +17,20 @@ from miniworkbuddy.server.app import create_app
 def main():
     config = json.loads(sys.stdin.buffer.readline())
     root = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
-    settings = Settings.load(load_env=False, overrides={
-        "repo_root": root, "web_dir": root / "web", "skills_dir": root / "skills",
-        "samples_dir": root / "data/samples", "data_dir": root / "data",
-        "runs_dir": Path(config["runs"]), "llm_api_key": config.get("key", ""),
-        "llm_model": config.get("model") or "deepseek-flash",
-        "llm_base_url": config.get("url") or "https://api.deepseek.com",
-    })
+    settings = Settings.load(
+        load_env=False,
+        overrides={
+            "repo_root": root,
+            "web_dir": root / "web",
+            "skills_dir": root / "skills",
+            "samples_dir": root / "data/samples",
+            "data_dir": root / "data",
+            "runs_dir": Path(config["runs"]),
+            "llm_api_key": config.get("key", ""),
+            "llm_model": config.get("model") or "deepseek-flash",
+            "llm_base_url": config.get("url") or "https://api.deepseek.com",
+        },
+    )
     app = create_app(settings, mode="live" if settings.llm_api_key else "fake")
     token = config["token"]
 
@@ -47,5 +55,6 @@ def main():
 
 if __name__ == "__main__":
     import multiprocessing
+
     multiprocessing.freeze_support()
     main()

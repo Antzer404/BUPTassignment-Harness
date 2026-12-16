@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const readline = require('node:readline');
 const {setTimeout: delay} = require('node:timers/promises');
 
+const smoke = process.argv.includes('--yeming-smoke') && process.env.CI === 'true';
+if (smoke) app.setPath('userData', fs.mkdtempSync(path.join(app.getPath('temp'), 'yeming-smoke-')));
 const home = app.getPath('userData');
 const configFile = path.join(home,'model.bin');
 let engine, main, settings, quitting = false;
@@ -94,4 +96,14 @@ async function start() {
     ({action: url.startsWith(origin+'/api/artifacts/') ? 'allow' : 'deny'}));
   main.on('closed', () => app.quit());
   await main.loadURL(origin);
+  if (smoke) {
+    const ready = await main.webContents.executeJavaScript(`
+      (async () => document.querySelector('.brand-mark')?.naturalWidth > 0 &&
+        document.querySelector('#promptInput') !== null &&
+        (await fetch('/api/health')).ok)()
+    `);
+    if (!ready) throw Error('Desktop UI did not initialize');
+    fs.writeFileSync(process.env.YEMING_READY, 'ready', {flag:'wx'});
+    app.quit();
+  }
 }

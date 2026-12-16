@@ -1,13 +1,29 @@
 """Run from the repository root on the target OS."""
+
 import os
+import shutil
 import subprocess
 import sys
-import shutil
 
-args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir",
-        "--name", "engine", "--paths", "src", "--collect-all", "uvicorn",
-        "--collect-all", "pptx", "--collect-all", "python_multipart",
-        "--hidden-import", "openpyxl"]
+args = [
+    sys.executable,
+    "-m",
+    "PyInstaller",
+    "--noconfirm",
+    "--onedir",
+    "--name",
+    "engine",
+    "--paths",
+    "src",
+    "--collect-all",
+    "uvicorn",
+    "--collect-all",
+    "pptx",
+    "--collect-all",
+    "python_multipart",
+    "--hidden-import",
+    "openpyxl",
+]
 for path in ["web", "skills", "data/samples"]:
     args.extend(["--add-data", path + os.pathsep + path])
 subprocess.run([*args, "desktop/engine.py"], check=True)
