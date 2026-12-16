@@ -10,7 +10,7 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v1.0.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 当前版本 | `v1.1.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
 | 技术栈 | Electron · Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
 | 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
@@ -29,9 +29,20 @@
 
 桌面版内置 Electron、Python 和渲染依赖。课程版本未使用开发者证书签名或 Apple 公证，系统可能提示未知开发者或阻止启动。发布页提供 SHA256SUMS.txt。
 
-首次启动为离线演示。用 macOS 的 **⌘ + 逗号** 或 Windows 的 **Ctrl + 逗号** 打开模型设置，填写模型提供商的 HTTPS 接口地址、模型名称和 API Key，保存后自动重启。切换前先保存草稿并等待任务完成。密钥由 Electron safeStorage 加密后写入用户配置目录，不随安装包分发。桌面版不读取项目 .env 文件。「打开作品目录」可查看各会话文件。
+首次启动为离线演示。点击顶部设置图标，选择「模型与高级设置」。也可用 macOS 的 **⌘ + 逗号** 或 Windows 的 **Ctrl + 逗号** 打开模型设置，填写模型提供商的 HTTPS 接口地址、模型名称和 API Key，保存后自动重启。切换前先保存草稿并等待任务完成。密钥由 Electron safeStorage 加密后写入用户配置目录，不随安装包分发。桌面版不读取项目 .env 文件。「打开作品目录」可查看各会话文件。
 
 开发者可使用 Node 24、Python 3.12 在目标系统执行 `npm ci`、`python -m pip install -r requirements.txt pyinstaller`、`python desktop/build.py`、`python desktop/check.py`。安装包在 release/。下文 Python 命令用于源码模式。
+
+## 工作台使用
+
+- 点离线横幅查看四步教程。示例在教程中按需选用。试做记录留在侧栏，启动时不自动加载。
+- 点会话旁的「•••」归档或移入回收站。回收站可恢复，永久删除会同时删除该会话的上传副本、任务记录和各版成品。
+- 点「素材」导入 CSV、XLSX、Markdown、TXT 或 JSON，最多 8 个文件，每个不超过 20 MB。在线生成时部分内容会提交给模型，请先确认资料适合发送。
+- 点「风格」自动匹配或指定技能。展开「创建我的技能」可修改名称、写作要求、配色、装饰及建议页数。选择后可导出 JSON 给同伴，导入时请先核对来源。技能文件只定义提示和样式，不能执行代码。
+- 设置中可修改 Enter 发送、启动时恢复会话。桌面版连接模型时还可调整请求超时、重试、修复、重新规划和内容审校。改接口地址需重填密钥。
+- 在结果卡下载「执行记录」，查看步骤、工具、耗时和校验结果。分享前请检查其中的任务与文件信息。
+
+[工作台首页](docs/screenshots/v110-home.png) · [个人技能库](docs/screenshots/v110-skills.png)
 
 ## 编辑文稿
 
@@ -79,7 +90,7 @@
 - **多轮记忆**：同一会话连续对话修订，历史指令与当前幻灯片进入上下文，版本递增（`deck_v1 → deck_v2 …`），旧版本文件保留。
 - **失败重试**：工具级自动重试（默认 2 次、1s/2s 退避）、步骤级计划重规划（Replan，最多 2 次，替换计划或中止）、审校/校验驱动的自动修复轮（最多 2 轮：`revise_deck → render_pptx → render_preview → validate_deck`）。
 - **危险操作二次确认**：`write_file` 覆盖已有文件、`delete_file` 删除文件前弹出确认框（显示工具、影响文件、倒计时）；超时（默认 300s）按拒绝处理；拒绝后跳过该步骤继续任务；全程可取消任务。
-- **技能插件化**：`skills/*/skill.json` 定义风格、主题配色、默认页数、内容指南；新增技能只需新增目录，规划阶段自动选择并写入大纲/渲染主题。内置 5 套：学术墨绿、商务蓝、极简墨白、科技夜、活力橙。
+- **技能插件化**：`skills/*/skill.json` 定义风格、主题配色、默认页数、内容指南；新增技能只需新增目录，规划阶段自动选择并写入大纲/渲染主题。内置 7 套，包括学术墨绿、商务蓝、极简墨白、科技夜、活力橙、课堂讲解、实验复盘。
 - **目录沙箱**：所有文件工具被限制在会话的 `inputs/`、`outputs/` 内，拒绝绝对路径、`..`、隐藏文件与非法文件名；上传类型/大小校验；预览 HTML 全量转义、无脚本无外链。
 - **离线演示模式**：`--fake` 使用确定性 `FakeLLM`，无需 API Key、不访问网络，可完整演示全部流程（创建/修订/确认/重试/重规划/修复/取消）。
 
@@ -271,7 +282,7 @@ BUPTassignment-Harness/
 │   ├── render/                   # theme、layouts、pptx、preview、markdown、errors（原生 PPTX/HTML 渲染）
 │   ├── skills/                   # loader.py：技能发现/校验
 │   └── server/                   # app.py：FastAPI 路由、SSE、静态文件、错误处理
-├── skills/*/skill.json           # 5 套风格技能（插件化）
+├── skills/*/skill.json           # 7 套风格技能（插件化）
 ├── data/samples/                 # 3 个内置样例 + manifest.json
 ├── scripts/                      # gen_samples.py（样例生成）、live_smoke.py（真实 API 冒烟）
 ├── tests/                        # pytest：API/执行器/渲染 共 50 项 + fixtures

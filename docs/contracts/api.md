@@ -179,3 +179,9 @@ Server-Sent Events（`text/event-stream`）。`after` 为已收到的最大 `seq
 
 - POST /api/editor/rewrite 接收 instruction（1–500 字）与 slide（layout、title、notes、可选 bullets 或 items），返回 proposal 和 offline。候选不会修改会话。
 - POST /api/tasks 可附加 edit 对象，base 为当前 deck 产物 ID，slides 为按目标顺序排列的页面数组。每项 source 为从 0 开始的原始页码，新增页为 null。提交 title、notes、要点页 bullets 或目录页 items。结构化内容取自服务器保存的原稿。重复来源、非法页数返回 400，过期基线或并发写入返回 409。202 后沿用 SSE 任务事件。
+
+## v1.1.0 会话与技能
+
+会话摘要增加 folder 和 last_mode。PATCH /api/sessions/{sid} 接收 folder，取值为 active、archived、trash。DELETE /api/sessions/{sid} 仅允许回收站项目，必须携带值为 sid 的 X-Confirm-Delete 头。进行中的任务拒绝会话变更和素材写入。
+
+POST /api/skills 接收单个技能 JSON，分配本机标识。GET /api/skills/{id} 导出含内容指南的技能，DELETE 仅移除个人技能。GET /api/tasks/{tid}/record 提供筛选字段后的执行记录下载。离线 health 接口以 mode=fake 和两个 false 标志表示未使用真实凭据。
