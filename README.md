@@ -10,12 +10,28 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v0.5.1`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
-| 技术栈 | Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
+| 当前版本 | `v1.0.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 技术栈 | Electron · Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
 | 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
 
 ---
+
+## 桌面版安装
+
+前往 [GitHub Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases) 下载平台安装包。源码压缩包只供开发使用。
+
+| 设备 | 安装方式 |
+| --- | --- |
+| Mac（M 系列） | 打开 arm64.dmg，将 Yeming 拖入应用程序 |
+| Mac（Intel） | 打开 x64.dmg，将 Yeming 拖入应用程序 |
+| Windows 64 位（x64） | 双击 x64.exe，安装到当前用户后启动 |
+
+桌面版内置 Electron、Python 和渲染依赖。课程版本未使用开发者证书签名或 Apple 公证，系统可能提示未知开发者或阻止启动。发布页提供 SHA256SUMS.txt。
+
+首次启动为离线演示。用 macOS 的 **⌘ + 逗号** 或 Windows 的 **Ctrl + 逗号** 打开模型设置，填写模型提供商的 HTTPS 接口地址、模型名称和 API Key，保存后自动重启。切换前先保存草稿并等待任务完成。密钥由 Electron safeStorage 加密后写入用户配置目录，不随安装包分发。桌面版不读取项目 .env 文件。「打开作品目录」可查看各会话文件。
+
+开发者可使用 Node 24、Python 3.12 在目标系统执行 `npm ci`、`python -m pip install -r requirements.txt pyinstaller`、`python desktop/build.py`、`python desktop/check.py`。安装包在 release/。下文 Python 命令用于源码模式。
 
 ## 编辑文稿
 
