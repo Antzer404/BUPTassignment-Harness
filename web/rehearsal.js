@@ -20,6 +20,7 @@
           <button class="btn btn-outline" data-next>下一页</button>
           <button class="btn btn-primary" data-run>开始计时</button>
           <button class="btn btn-ghost" data-reset>重置</button>
+          <button class="btn btn-ghost" data-export>下载计时讲稿</button>
         </footer>
       </section>`;
     const find = selector => dialog.querySelector(selector);
@@ -85,6 +86,18 @@
           run.textContent = '继续';
           tick();
         }
+      };
+      find('[data-export]').onclick = () => {
+        const pages = slides.map((slide, i) => {
+          const { start, end } = plan[i];
+          return `第 ${i + 1} 页  ${clock(start)} – ${clock(end)}  ${slide.title}\n${slide.notes || '本页暂无备注'}`;
+        });
+        const link = document.createElement('a');
+        const file = new Blob(['\uFEFF', pages.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+        link.href = URL.createObjectURL(file);
+        link.download = `排练讲稿-${minutes.value}分钟.txt`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
       };
       prev.onclick = () => show(index - 1);
       next.onclick = () => show(index + 1);
