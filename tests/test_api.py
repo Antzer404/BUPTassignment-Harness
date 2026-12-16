@@ -572,3 +572,20 @@ def test_rewrite_proposal(tmp_path: Path) -> None:
         assert set(client.post("/api/editor/rewrite", json=body).json()["proposal"]) == {"title", "notes"}
         body["instruction"] = " "
         assert client.post("/api/editor/rewrite", json=body).status_code == 400
+
+
+def test_editor_model_contract(tmp_path: Path) -> None:
+    from unittest.mock import Mock
+
+    llm = Mock()
+    app, manager = _app(tmp_path, llm=llm)
+    manager.mode = "live"
+    with TestClient(app) as client:
+        body = {"slide": {"layout": "chart", "title": "增长", "notes": "数据", "secret": "omit"},
+                "instruction": "简洁"}
+        llm.chat_json.return_value = ({"title": "趋势", "notes": "讲稿", "layout": "closing"}, {})
+        result = client.post("/api/editor/rewrite", json=body).json()
+        assert result == {"offline": False, "proposal": {"title": "趋势", "notes": "讲稿"}}
+        assert "omit" not in str(llm.chat_json.call_args)
+        llm.chat_json.return_value = ({"title": " "}, {})
+        assert client.post("/api/editor/rewrite", json=body).status_code == 400
