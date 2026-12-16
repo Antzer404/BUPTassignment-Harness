@@ -400,7 +400,7 @@
   const API = {
     async request(path, options) {
       const opts = options || {};
-      const init = { method: opts.method || 'GET', headers: { Accept: 'application/json' } };
+      const init = { method: opts.method || 'GET', headers: { Accept: 'application/json', ...opts.headers } };
       if (opts.body !== undefined) {
         init.headers['Content-Type'] = 'application/json';
         init.body = JSON.stringify(opts.body);
@@ -895,21 +895,67 @@
     </button>`;
   }
 
+  let folder = 'active';
+  function chooseFolder(value) {
+    folder = value;
+    document.querySelectorAll('[data-folder]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.folder === value)));
+    renderSessions();
+  }
+  function manageSession(id) {
+    const item = state.sessions.find(s => s.id === id);
+    if (!item) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'ym-dialog session-dialog';
+    dlg.innerHTML = `<form method="dialog"><button class="btn btn-ghost">关闭</button></form>
+      <h2>管理会话</h2><p></p><div class="ym-actions"></div>`;
+    dlg.querySelector('p').textContent = item.title;
+    const choices = folder === 'trash' ? [['active','恢复'],['purge','永久删除']] :
+      [folder === 'active' ? ['archived','归档'] : ['active','取消归档'], ['trash','移入回收站']];
+    for (const [target,label] of choices) {
+      const button = document.createElement('button');
+      button.className = 'btn btn-soft';
+      button.textContent = label;
+      if (['trash','purge'].includes(target)) button.classList.add('ym-danger');
+      button.onclick = async () => {
+        const purge = target === 'purge';
+        if (purge && !confirm('永久删除此会话及其全部素材、历史版本和成品？此操作无法撤销。')) return;
+        button.disabled = true;
+        try {
+          await API.request('/api/sessions/' + encodeURIComponent(id), purge ?
+            {method:'DELETE',headers:{'X-Confirm-Delete':id}} : {method:'PATCH',body:{folder:target}});
+          dlg.close();
+          if (state.activeSessionId === id) goHome();
+          await loadSessions({silent:true});
+          toast(label+'成功','success');
+        } catch (error) { dlg.querySelector('p').textContent = error.message; button.disabled = false; }
+      };
+      dlg.querySelector('.ym-actions').append(button);
+    }
+    dlg.onclose = () => dlg.remove();
+    dlg.onkeydown = e => e.stopPropagation();
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+
   function renderSessions() {
     const list = $('sessionList');
     if (!list) return;
     const focusKey = captureFocusKey();
     const countEl = $('sessionCount');
-    if (countEl) countEl.textContent = String(state.sessions.length);
+    const visible = state.sessions.filter(s => (s.folder || 'active') === folder);
+    if (countEl) countEl.textContent = String(visible.length);
     let html = '';
     if (state.sessionsLoading) {
       html = Array.from({ length: 4 }).map(() => '<div class="session-skeleton" aria-hidden="true"><div class="sk-line w70"></div><div class="sk-line short"></div></div>').join('');
     } else if (state.sessionsError && !state.sessions.length) {
       html = `<div class="side-empty">${icon('i-alert')}<strong>会话列表加载失败</strong><p>${esc(state.sessionsError)}</p><button type="button" class="btn btn-soft btn-sm" data-action="retry-sessions">${icon('i-refresh')}重试</button></div>`;
-    } else if (!state.sessions.length) {
+    } else if (!visible.length && folder !== 'active') {
+      html = '<div class="side-empty">这里还没有会话</div>';
+    } else if (!visible.length) {
       html = `<div class="side-empty">${icon('i-chat')}<strong>还没有会话</strong><p>点击「新建会话」开始，<br>或直接在右侧输入一句话。</p><button type="button" class="btn btn-soft btn-sm" data-action="new-session">${icon('i-plus')}新建会话</button></div>`;
     } else {
-      html = state.sessions.map(renderSessionItem).join('');
+      html = visible.map(s => `<div class="session-row">${renderSessionItem(s)}
+        <button class="icon-btn" data-action="manage" data-session-id="${esc(s.id)}" aria-label="管理会话 ${esc(s.title)}">•••</button></div>`).join('');
     }
     list.innerHTML = html;
     restoreFocusKey(focusKey, list);
@@ -3098,7 +3144,7 @@
 
   async function openSession(sessionId, options) {
     const opts = options || {};
-    if (!sessionId) return false;
+    if (!sessionId || state.sessions.some(s => s.id === sessionId && s.folder === 'trash')) return false;
     const quiet = !!opts.quiet;
     const force = !!opts.force;
 
@@ -3223,6 +3269,7 @@
   }
 
   async function createNewSession() {
+    chooseFolder('active');
     if (state.creatingSession) return;
     closeSidebarDrawer();
     // 当前已是空会话：直接复用并聚焦输入框
@@ -3784,7 +3831,8 @@
       case 'toggle-sample': toggleSample(trigger.getAttribute('data-sample-id')); break;
       case 'select-skill': selectSkill(trigger.getAttribute('data-skill-id')); break;
       case 'new-session': createNewSession(); break;
-      case 'open-session': openSession(trigger.getAttribute('data-session-id')); break;
+      case 'manage': manageSession(trigger.dataset.sessionId); break;
+      case 'open-session': if (folder === 'trash') { manageSession(trigger.dataset.sessionId); break; } openSession(trigger.getAttribute('data-session-id')); break;
       case 'toggle-plan': togglePlan(trigger.getAttribute('data-task-id')); break;
       case 'cancel-task': cancelTask(trigger.getAttribute('data-task-id')); break;
       case 'confirm-approve': confirmAction(true, trigger.getAttribute('data-task-id'), trigger.getAttribute('data-confirm-id')); break;
@@ -3803,6 +3851,7 @@
   }
 
   function bindEvents() {
+    document.querySelectorAll('[data-folder]').forEach(b => b.onclick = () => chooseFolder(b.dataset.folder));
     // 全局委托
     document.addEventListener('click', onDocumentClick);
 
@@ -4031,7 +4080,7 @@
       // 404 时 openSession 已清空 activeSessionId；其他错误保留错误界面
       if (state.activeSessionId) return;
     }
-    const first = state.sessions && state.sessions[0];
+    const first = state.sessions.find(s => (s.folder || 'active') === 'active');
     if (first && first.id) {
       await openSession(first.id, { quiet: true });
     } else {
