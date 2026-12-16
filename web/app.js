@@ -1641,6 +1641,10 @@
     stream.innerHTML = view.showStream ? buildMessagesHTML() : '';
     updateMainVisibility();
     if (focusKey && view.showStream) restoreFocusKey(focusKey, stream);
+    if (view.showEmpty) {
+      if (scroll === 'bottom') scrollEl.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     if (scroll === 'bottom') scrollToBottom(false);
     else if (scroll === 'none') {
       // 保持滚动位置：同样要避开 CSS 平滑滚动，否则旧位置会被动画延迟应用
