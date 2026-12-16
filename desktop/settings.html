@@ -6,22 +6,44 @@ body{margin:26px;color:#17223f;font:14px system-ui}h2{margin:0}p{color:#51607c}
 input{box-sizing:border-box;width:100%;padding:10px;margin:5px 0 13px;border:1px solid #bcc9de;border-radius:8px}
 button{padding:11px 17px;border:0;background:#edf2ff;color:#214ee2;border-radius:9px;cursor:pointer}
 button[type=submit]{float:right;background:#214ee2;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+input[type=checkbox]{width:auto;accent-color:#214ee2}h3{margin:6px 0 12px;font-size:15px}
+input:focus{outline:2px solid #aec5ff}button:active{transform:scale(.98)}
 </style>
 <h2>连接模型</h2><p>密钥通过系统加密后保存在本机。更改前请先保存文稿。</p>
 <form>
 <label>接口地址<input id="url" type="url" value="https://api.deepseek.com" required></label>
 <label>模型名称<input id="model" value="deepseek-flash" required></label>
-<label>API Key<input id="key" type="password" autocomplete="off" required></label>
+<label>API Key<input id="key" type="password" autocomplete="off"></label>
+<h3>高级设置</h3>
+<div class="grid">
+<label>请求超时（秒）<input id="timeout" type="number" min="10" max="600" value="90" required></label>
+<label>网络重试次数<input id="retries" type="number" min="0" max="5" value="3" required></label>
+<label>最多自动修复轮数<input id="repairs" type="number" min="0" max="4" value="2" required></label>
+<label>最多重新规划次数<input id="replans" type="number" min="0" max="5" value="2" required></label>
+</div>
+<label><input id="review" type="checkbox" checked> 启用模型内容审校（会增加调用次数）</label><br>
 <button type="button" id="offline">清除配置并离线重启</button>
 <button type="submit">保存并重启</button>
 </form>
 <script>
+let saved = {};
+window.modelSettings.read().then(data => {
+  saved = data;
+  for (const name of ['url','model','timeout','retries','repairs','replans']) {
+    if (data[name] != null) document.getElementById(name).value = data[name];
+  }
+  document.getElementById('review').checked = data.review !== false;
+  if (data.hasKey) document.getElementById('key').placeholder = '已保存 · 留空沿用原密钥';
+});
 const save = data => window.modelSettings.save(data).catch(()=>alert('设置保存失败，请检查系统密钥存储。'));
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const value = id => document.getElementById(id).value.trim();
-  if (!value('key') || !value('model') || !value('url').startsWith('https://')) return alert('请填写 HTTPS 接口、模型和密钥');
-  save({url:value('url'),model:value('model'),key:value('key')});
+  if (!value('key') && (!saved.hasKey || saved.url !== value('url'))) return alert('首次配置或更换地址时请填写密钥');
+  if (!value('model') || !value('url').startsWith('https://')) return alert('请填写 HTTPS 接口、模型和密钥');
+  save({url:value('url'),model:value('model'),key:value('key'), timeout:+value('timeout'), retries:+value('retries'),
+    repairs:+value('repairs'), replans:+value('replans'), review:document.getElementById('review').checked});
 };
-document.getElementById('offline').onclick = () => save(null);
+document.getElementById('offline').onclick = () => { if (confirm('清除本机模型配置并重启？')) save(null); };
 </script></html>

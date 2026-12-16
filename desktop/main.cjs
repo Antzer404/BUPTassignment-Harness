@@ -10,6 +10,7 @@ const smoke = process.argv.includes('--yeming-smoke') && process.env.CI === 'tru
 if (smoke) app.setPath('userData', fs.mkdtempSync(path.join(app.getPath('temp'), 'yeming-smoke-')));
 const home = app.getPath('userData');
 const configFile = path.join(home,'model.bin');
+let config = {};
 let engine, main, settings, quitting = false;
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
@@ -27,15 +28,24 @@ else {
 
 function configure() {
   if (settings) return settings.focus();
-  settings = new BrowserWindow({parent:main, modal:true, width:500, height:500,
-    resizable:false, autoHideMenuBar:true, webPreferences:{preload:path.join(__dirname,'settings.cjs'),sandbox:true}});
+  settings = new BrowserWindow({parent:main, modal:true, width:530, height:690,
+    resizable:true, autoHideMenuBar:true, webPreferences:{preload:path.join(__dirname,'settings.cjs'),sandbox:true}});
+  if (process.platform === 'win32') settings.removeMenu();
   settings.on('closed', () => { settings = null; });
   settings.loadFile(path.join(__dirname,'settings.html'));
 }
 
+ipcMain.handle('model-read', event => {
+  if (!settings || event.sender !== settings.webContents) return {};
+  const {key, ...visible} = config;
+  return {...visible, hasKey:Boolean(key)};
+});
+
 ipcMain.handle('model-save', (event, value) => {
   if (!settings || event.sender !== settings.webContents || event.senderFrame !== settings.webContents.mainFrame) return;
   if (value) {
+    if (!value.key && config.key && value.url === config.url) value.key = config.key;
+    if (!value.key || !value.model || !value.url.startsWith('https://')) throw Error('请重新输入密钥');
     if (!safeStorage.isEncryptionAvailable()) throw Error('系统凭据存储不可用');
     fs.writeFileSync(configFile, safeStorage.encryptString(JSON.stringify(value)), {mode:0o600});
   } else fs.rmSync(configFile, {force:true});
@@ -44,7 +54,7 @@ ipcMain.handle('model-save', (event, value) => {
 });
 
 async function start() {
-  let config = {};
+
   if (fs.existsSync(configFile)) {
     try { config = JSON.parse(safeStorage.decryptString(fs.readFileSync(configFile))); }
     catch { dialog.showErrorBox('无法读取模型设置','将以离线模式打开，请在「页鸣 → 模型设置」重新配置。'); }
@@ -80,7 +90,14 @@ async function start() {
     if (i===149) throw Error('本地服务没有响应');
     await delay(200);
   }
-  Menu.setApplicationMenu(Menu.buildFromTemplate([
+  ipcMain.on('workspace-settings', event => {
+    if (event.sender === main?.webContents && event.senderFrame === main.webContents.mainFrame) configure();
+  });
+  ipcMain.on('workspace-files', event => {
+    if (event.sender === main?.webContents && event.senderFrame === main.webContents.mainFrame)
+      require('electron').shell.openPath(path.join(home,'runs'));
+  });
+  Menu.setApplicationMenu(process.platform === 'win32' ? null : Menu.buildFromTemplate([
     {label:'页鸣',submenu:[
       {label:'模型设置…',accelerator:'CmdOrCtrl+,',click:configure},
       {label:'打开作品目录',click:()=>require('electron').shell.openPath(path.join(home,'runs'))},
@@ -88,7 +105,13 @@ async function start() {
     {role:'editMenu',label:'编辑'}, {role:'viewMenu',label:'视图'}
   ]));
   main = new BrowserWindow({width:1440,height:940,minWidth:860,minHeight:640,
-    title:'页鸣',backgroundColor:'#f5f6fa',webPreferences:{sandbox:true,contextIsolation:true}});
+    title:'页鸣',backgroundColor:'#f5f6fa',webPreferences:{sandbox:true,contextIsolation:true,preload:path.join(__dirname,'bridge.cjs')}});
+  if (process.platform === 'win32') {
+    main.removeMenu();
+    main.webContents.on('before-input-event', (event, input) => {
+      if (input.type === 'keyDown' && input.control && input.key === ',') { event.preventDefault(); configure(); }
+    });
+  }
   main.webContents.on('will-navigate',(event,url) => {
     if (new URL(url).origin !== origin) event.preventDefault();
   });
