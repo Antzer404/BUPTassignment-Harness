@@ -122,12 +122,12 @@ def test_health_skills_samples_and_static(tmp_path: Path) -> None:
         assert data["model"] == "fake-miniworkbuddy"
         assert data["llm_configured"] is False
         assert data["api_key_configured"] is False
-        assert data["skills_count"] == 5
+        assert data["skills_count"] == 7
         assert data["preview_default"] is True
 
         payload = client.get("/api/skills").json()
         skills = payload["skills"]
-        assert len(skills) == 5
+        assert len(skills) == 7
         assert payload["default_skill_id"] in {s["id"] for s in skills}
         assert {s["id"] for s in skills} >= {"business-blue", "academic-ink", "minimal-ink"}
         assert all("theme" in s and "content_guide" not in s for s in skills)
@@ -554,6 +554,9 @@ def test_editor_revision(tmp_path: Path) -> None:
         done = _wait_task(client, resp.json()["task"]["id"])
         assert done["status"] == "completed", done["error"]
         _, saved = deck(done)
+        record = client.get(f"/api/tasks/{done['id']}/record").json()
+        assert [s["tool"] for s in record["steps"]] == ["render_pptx", "render_preview", "validate_deck"]
+        assert "args" not in record["steps"][0]
         assert saved[0]["title"] == "编辑版"
         assert saved[-2]["bullets"] == ["新内容"]
         assert saved[1] == original[1]

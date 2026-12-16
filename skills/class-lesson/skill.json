@@ -1,0 +1,52 @@
+{
+  "id": "class-lesson",
+  "name": "课堂讲解",
+  "description": "从问题出发，穿插例题与自测",
+  "tags": [
+    "课堂讲解"
+  ],
+  "example_prompt": "为大一学生讲解二分查找，安排一个例题与课后练习。",
+  "default_slide_count": 8,
+  "default_structure": [
+    "cover",
+    "agenda",
+    "bullets",
+    "stats",
+    "chart",
+    "two_col",
+    "table",
+    "section",
+    "closing"
+  ],
+  "theme": {
+    "colors": {
+      "bg": "#FFF9F4",
+      "ink": "#2B1C14",
+      "muted": "#7A6255",
+      "primary": "#075F83",
+      "accent": "#E47714",
+      "on_primary": "#FFFFFF",
+      "surface": "#FFF1E6",
+      "line": "#F6DCC8",
+      "cover_bg": "#075F83",
+      "cover_ink": "#FFFFFF",
+      "cover_muted": "#E6EAF4",
+      "chart": [
+        "#075F83",
+        "#E47714",
+        "#0D9488",
+        "#7C3AED",
+        "#E11D48",
+        "#65A30D"
+      ]
+    },
+    "fonts": {
+      "title": "Microsoft YaHei",
+      "body": "Microsoft YaHei"
+    },
+    "motif": "blob",
+    "radius": "lg"
+  },
+  "content_guide": "开篇给出学习目标和情境问题，每页只引入一个概念，用例题逐步演算，给出反例与易错点。末尾给出自测，答案写入对应的讲稿备注。",
+  "notes_guide": "开篇给出学习目标和情境问题，每页只引入一个概念，用例题逐步演算，给出反例与易错点。末尾给出自测，答案写入对应的讲稿备注。"
+}

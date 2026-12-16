@@ -1,0 +1,53 @@
+{
+  "id": "lab-review",
+  "name": "实验复盘",
+  "description": "对照实验、方法与误差分析",
+  "tags": [
+    "实验复盘"
+  ],
+  "example_prompt": "做一份八页实验复盘，说明对照组、结果和下一步。",
+  "default_slide_count": 8,
+  "default_structure": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "chart",
+    "table",
+    "two_col",
+    "quote",
+    "stats",
+    "closing"
+  ],
+  "theme": {
+    "colors": {
+      "bg": "#FBFAF6",
+      "ink": "#1F2A24",
+      "muted": "#66736B",
+      "primary": "#5636A4",
+      "accent": "#AB5AA2",
+      "on_primary": "#FFFFFF",
+      "surface": "#EEF2EC",
+      "line": "#D8DED6",
+      "cover_bg": "#5636A4",
+      "cover_ink": "#FFFFFF",
+      "cover_muted": "#E6EAF4",
+      "chart": [
+        "#5636A4",
+        "#AB5AA2",
+        "#3F7A52",
+        "#D9A05B",
+        "#8A9A8E",
+        "#5B6B82"
+      ]
+    },
+    "fonts": {
+      "title": "SimSun",
+      "body": "Microsoft YaHei"
+    },
+    "motif": "line_grid",
+    "radius": "sm"
+  },
+  "content_guide": "按问题、假设、方法、条件、结果、误差、局限和下一步组织。优先用双栏比较实验组与对照组，图表说明单位和样本量。未知值标记待补充，禁止捏造。",
+  "notes_guide": "按问题、假设、方法、条件、结果、误差、局限和下一步组织。优先用双栏比较实验组与对照组，图表说明单位和样本量。未知值标记待补充，禁止捏造。"
+}
