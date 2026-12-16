@@ -1,0 +1,19 @@
+{
+  "name":"yeming",
+  "productName":"Yeming",
+  "description":"页鸣 · 一句话成稿，开口就能讲",
+  "version":"1.0.0",
+  "author":"MiniWorkBuddy Team",
+  "main":"desktop/main.cjs",
+  "devDependencies":{"electron":"45.7.0","electron-builder":"26.18.0"},
+  "build":{
+    "appId":"com.miniworkbuddy.yeming",
+    "directories":{"output":"release"},
+    "files":["desktop/*.cjs","desktop/*.html"],
+    "extraResources":[{"from":"dist/engine","to":"engine"}],
+    "artifactName":"Yeming-${version}-${os}-${arch}.${ext}",
+    "mac":{"target":"dmg","icon":"desktop/icon.png","identity":null,"category":"public.app-category.productivity"},
+    "win":{"target":"nsis","icon":"web/yeming.png"},
+    "nsis":{"oneClick":true,"perMachine":false,"createDesktopShortcut":true}
+  }
+}

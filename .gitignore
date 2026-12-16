@@ -29,3 +29,11 @@ tmp_*.py
 Thumbs.db
 .idea/
 .vscode/
+
+# Desktop builds
+node_modules/
+build/
+dist/
+release/
+*.spec
+desktop/icon.png
