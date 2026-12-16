@@ -6,12 +6,22 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v0.4.1`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 当前版本 | `v0.5.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
 | 技术栈 | Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
 | 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
 
 ---
+
+## 编辑文稿
+
+在最新成品卡中打开「编辑文稿」。左侧选择页面，右侧编辑标题、备注、目录或要点。新增页采用要点版式。拖拽中间页排序，手机或键盘可用上移、下移。固定首尾页，整份保留 3–14 页。目录文字可手动调整，页面增删后请同步检查。
+
+「单页重新生成」仅改写本页标题、讲稿及可编辑列表。原有图表、表格、双栏等结构化正文保持不变。对照候选后点击「应用到本页」，需要时可撤销。离线模式使用模拟改写。
+
+「保存并生成」提交新版本，保留之前的成品。未提交的编辑只在当前窗口内，刷新会丢失。多人打开同一文稿时，过期版本不能覆盖新稿。
+
+[桌面工作台](docs/screenshots/editor.png) · [手机工作台](docs/screenshots/editor-mobile.png)
 
 ## 演讲排练
 

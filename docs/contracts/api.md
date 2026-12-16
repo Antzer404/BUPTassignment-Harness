@@ -174,3 +174,8 @@ Server-Sent Events（`text/event-stream`）。`after` 为已收到的最大 `seq
 - 请求体非法 JSON → 400 `bad_request`；`Content-Type` 非 JSON 的 POST /api/tasks → 400。
 - 所有写操作串行化在会话锁内；并发提交同一会话任务返回 409。
 - CORS 不启用（前后端同源）。
+
+## v0.5.0 编辑
+
+- POST /api/editor/rewrite 接收 instruction（1–500 字）与 slide（layout、title、notes、可选 bullets 或 items），返回 proposal 和 offline。候选不会修改会话。
+- POST /api/tasks 可附加 edit 对象，base 为当前 deck 产物 ID，slides 为按目标顺序排列的页面数组。每项 source 为从 0 开始的原始页码，新增页为 null。提交 title、notes、要点页 bullets 或目录页 items。结构化内容取自服务器保存的原稿。重复来源、非法页数返回 400，过期基线或并发写入返回 409。202 后沿用 SSE 任务事件。
