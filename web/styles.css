@@ -5126,3 +5126,27 @@ code, pre, kbd {
   from { opacity: 0; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+@media (max-width: 720px) {
+  .health-pill .health-text, .skill-card .skill-desc { display: none; }
+  .health-pill { min-width: 32px; justify-content: center; }
+  .composer .composer-samples { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+  .composer .composer-skillbar { align-items: center; }
+  .composer .sample-chips, .composer .skill-list {
+    flex-flow: row nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+    padding: 3px;
+  }
+  .composer .sample-chip, .composer .skill-card {
+    flex: none;
+    min-height: 36px;
+  }
+  .hero-flow { display: none; }
+  .empty-state { padding-top: 0; }
+  .hero { padding-top: 0; }
+}
+@media (max-width: 365px) {
+  .brand-text { display: none; }
+}
