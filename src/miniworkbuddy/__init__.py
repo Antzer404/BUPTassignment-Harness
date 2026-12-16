@@ -4,5 +4,5 @@ The package is intentionally framework-free: the plan → execute → replan →
 synthesize loop is implemented in :mod:`miniworkbuddy.core`.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["__version__"]

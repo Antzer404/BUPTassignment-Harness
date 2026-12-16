@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "miniworkbuddy"
-version = "0.4.0"
+version = "0.4.1"
 description = "MiniWorkBuddy: 一句话生成 PPT 的本地智能助手（Plan-Execute-Replan 自研主循环）"
 readme = "README.md"
 requires-python = ">=3.11"

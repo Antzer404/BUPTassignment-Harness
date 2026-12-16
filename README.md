@@ -6,7 +6,7 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v0.4.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 当前版本 | `v0.4.1`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
 | 技术栈 | Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
 | 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
