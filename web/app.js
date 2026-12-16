@@ -745,6 +745,7 @@
   function renderSkillHint() {
     const skill = currentSkill();
     $('chooseStyle').textContent = state.selectedSkillId ? '风格 · ' + skill.name : '风格';
+    $('chooseStyle').title = skill?.name || '自动匹配';
     $('autoStyle').setAttribute('aria-pressed', String(!state.selectedSkillId));
     $('removePack').hidden = !state.selectedSkillId?.startsWith('user-');
     $('exportPack').disabled = !state.selectedSkillId;
@@ -890,6 +891,7 @@
     if (running) meta.push('<span class="si-running">执行中</span>');
     if (Number(s.artifact_count) > 0) meta.push(`<span class="si-chip">${icon('i-panel')}${esc(String(s.artifact_count))} 产物</span>`);
     if (Number(s.version) > 0) meta.push(`<span class="si-chip">${icon('i-layers')}v${esc(String(s.version))}</span>`);
+    if (s.last_mode === 'fake') meta.push('<span class="si-chip">试做</span>');
     const time = s.updated_at || s.created_at;
     if (time) meta.push(`<span data-rel-time="${esc(time)}">${esc(fmtRelative(time))}</span>`);
     return `<button type="button" class="session-item${active ? ' is-active' : ''}" data-action="open-session" data-session-id="${esc(s.id)}" data-focus-key="session-${esc(s.id)}" aria-current="${active ? 'true' : 'false'}" title="${esc(title)}">
@@ -3378,6 +3380,9 @@
     }
     if (state.sessionLoading || state.sessionError) return;
 
+    const lastMode = state.sessions.find(s => s.id === state.activeSessionId)?.last_mode;
+    if (!edit && lastMode && state.health && lastMode !== state.health.mode &&
+        !confirm('该会话来自另一种模型模式。继续会沿用之前的内容与素材，是否继续？')) return;
     const skillId = theme || state.selectedSkillId || null;
     const sampleIds = edit ? [] : Array.from(state.selectedSampleIds);
     const sampleNames = sampleIds.map((id) => {
@@ -4181,7 +4186,8 @@
       // 404 时 openSession 已清空 activeSessionId；其他错误保留错误界面
       if (state.activeSessionId) return;
     }
-    const first = $('reopen').checked && state.sessions.find(s => (s.folder || 'active') === 'active');
+    const first = $('reopen').checked && state.sessions.find(s =>
+      (s.folder || 'active') === 'active' && s.last_mode !== 'fake' && state.health?.mode !== 'fake');
     if (first && first.id) {
       await openSession(first.id, { quiet: true });
     } else {

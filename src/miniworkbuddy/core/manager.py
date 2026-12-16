@@ -206,7 +206,16 @@ class TaskManager:
         return [skill.public() for skill in self.skills.list()]
 
     def list_sessions(self) -> list[dict[str, Any]]:
-        return [self.store.session_summary(session) for session in self.store.list_sessions()]
+        summaries = []
+        for session in self.store.list_sessions():
+            summary = self.store.session_summary(session)
+            mode = session.get("last_mode")
+            if not mode and session.get("latest_task_id"):
+                # Legacy 1.0 sessions stored the mode on the task only.
+                last = self.store.read_task(session["id"], session["latest_task_id"])
+                mode = (last or {}).get("mode")
+            summaries.append({**summary, "last_mode": mode})
+        return summaries
 
     def move_session(self, sid: str, folder: str) -> None:
         if not re.fullmatch(r"ses_[a-f0-9]{12}", sid):
@@ -421,6 +430,7 @@ class TaskManager:
         sid = session["id"]
         now = now_iso()
         tid = new_id("task")
+        session["last_mode"] = self.mode
         revision = int(session.get("version") or 0)
 
         # 样例文件复制到会话 inputs/（同名覆盖），并更新 session["files"]。

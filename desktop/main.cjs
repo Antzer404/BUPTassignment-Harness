@@ -136,6 +136,16 @@ async function start() {
         (await fetch('/api/health')).ok)()
     `);
     if (!ready) throw Error('Desktop UI did not initialize');
+    if (process.platform === 'win32' && main.isMenuBarVisible()) throw Error('Unexpected menu bar');
+    await main.webContents.executeJavaScript(`
+      document.querySelector('[data-show="preferences"]').click();
+      document.querySelector('#preferences [data-config]').click();
+    `);
+    for (let i=0; i<100 && (!settings || settings.webContents.isLoading()); i++) await delay(100);
+    const configured = await settings?.webContents.executeJavaScript(
+      "Boolean(document.querySelector('#review') && window.modelSettings?.read)");
+    if (!configured) throw Error('Desktop settings unavailable');
+    console.log('Desktop settings opened from workspace');
     fs.writeFileSync(process.env.YEMING_READY, 'ready', {flag:'wx'});
     app.quit();
   }
