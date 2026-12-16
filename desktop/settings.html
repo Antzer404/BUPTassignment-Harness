@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>页鸣 · 模型设置</title>
+<style>
+body{margin:26px;color:#17223f;font:14px system-ui}h2{margin:0}p{color:#51607c}
+input{box-sizing:border-box;width:100%;padding:10px;margin:5px 0 13px;border:1px solid #bcc9de;border-radius:8px}
+button{padding:11px 17px;border:0;background:#edf2ff;color:#214ee2;border-radius:9px;cursor:pointer}
+button[type=submit]{float:right;background:#214ee2;color:white}
+</style>
+<h2>连接模型</h2><p>密钥通过系统加密后保存在本机。更改前请先保存文稿。</p>
+<form>
+<label>接口地址<input id="url" type="url" value="https://api.deepseek.com" required></label>
+<label>模型名称<input id="model" value="deepseek-flash" required></label>
+<label>API Key<input id="key" type="password" autocomplete="off" required></label>
+<button type="button" id="offline">清除配置并离线重启</button>
+<button type="submit">保存并重启</button>
+</form>
+<script>
+const save = data => window.modelSettings.save(data).catch(()=>alert('设置保存失败，请检查系统密钥存储。'));
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const value = id => document.getElementById(id).value.trim();
+  if (!value('key') || !value('model') || !value('url').startsWith('https://')) return alert('请填写 HTTPS 接口、模型和密钥');
+  save({url:value('url'),model:value('model'),key:value('key')});
+};
+document.getElementById('offline').onclick = () => save(null);
+</script></html>
