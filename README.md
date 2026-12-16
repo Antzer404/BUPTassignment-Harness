@@ -6,12 +6,18 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v0.3.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 当前版本 | `v0.4.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
 | 技术栈 | Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
-| 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、验收与后续迭代） |
+| 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
 
 ---
+
+## 演讲排练
+
+生成完成后，在对应任务结果卡点击「演讲排练」。选择 3、5、8、10、15 或 20 分钟，按左右方向键或点击按钮翻页。计时可暂停，切换时长会归零并回到首页。超过当前页计划结束时间时会显示超时秒数，翻页仍由演讲者控制。
+
+「下载计时讲稿」保存带逐页时间段的 TXT。建议用时按备注长度估算，未计入实际语速和现场问答。排练读取本次生成的 JSON，后续在 PowerPoint 内修改的备注不会同步回来。无需额外模型调用。
 
 ## 演示截图
 
