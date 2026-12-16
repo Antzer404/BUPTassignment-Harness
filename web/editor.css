@@ -62,3 +62,8 @@
   .deck-editor [role=status] { order: 4; flex-basis: 100%; margin: 0; }
   .deck-editor header strong { margin-right: auto; }
 }
+.ed-work nav [draggable=true] { cursor: grab; }
+.ed-work nav [draggable=true]::before { content: '⠿'; margin-right: 8px; color: var(--muted); }
+.ed-work nav .dragging { opacity: .45; cursor: grabbing; }
+.ed-work nav [data-drop=before] { box-shadow: inset 0 3px var(--primary); }
+.ed-work nav [data-drop=after] { box-shadow: inset 0 -3px var(--primary); }

@@ -46,7 +46,14 @@ window.openDeckEditor = async function (base, api, save) {
       ...(s.layout === 'agenda' ? {items:s.items} : s.layout === 'bullets' ? {bullets:s.bullets} : {})
     }));
     const history = [];
-    let index = 0;
+    let index = 0, dragFrom = null;
+    function clearDrag() {
+      dragFrom = null;
+      for (const button of $('nav').children) {
+        delete button.dataset.drop;
+        button.classList.remove('dragging');
+      }
+    }
     const key = row => row.layout === 'agenda' ? 'items' : row.layout === 'bullets' ? 'bullets' : null;
     function changed() { dirty = true; status('未保存'); }
     function snapshot() {
@@ -65,7 +72,34 @@ window.openDeckEditor = async function (base, api, save) {
         button.setAttribute('aria-current', String(n === index));
         button.textContent = String(n + 1).padStart(2, '0') + '　' + item.title;
         button.title = item.title;
-        button.onclick = () => show(n);
+        button.onclick = () => {
+          show(n);
+          $('nav [aria-current=true]').focus({preventScroll:true});
+        };
+        if (n > 0 && n < last) {
+          button.draggable = true;
+          button.ondragstart = event => {
+            dragFrom = n;
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', String(n));
+            button.classList.add('dragging');
+          };
+          button.ondragover = event => {
+            if (dragFrom === null || dragFrom === n) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            button.dataset.drop = dragFrom < n ? 'after' : 'before';
+          };
+          button.ondragleave = () => delete button.dataset.drop;
+          button.ondrop = event => {
+            event.preventDefault();
+            if (dragFrom === null) return;
+            const from = dragFrom;
+            clearDrag();
+            move(n, from);
+          };
+          button.ondragend = clearDrag;
+        }
         return button;
       }));
       const active = $('nav [aria-current=true]');
@@ -98,11 +132,14 @@ window.openDeckEditor = async function (base, api, save) {
         }
       };
     }
-    function move(to) {
-      if (to === index || Math.min(to,index) < 1 || Math.max(to,index) >= rows.length-1) return;
+    function move(to, from = index) {
+      if (to === from || Math.min(to,from) < 1 || Math.max(to,from) >= rows.length-1) return;
       snapshot();
-      rows.splice(to, 0, rows.splice(index, 1)[0]);
+      rows.splice(to, 0, rows.splice(from, 1)[0]);
       show(to);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('nav [aria-current=true]').animate([{transform:'scale(.96)'}, {transform:'scale(1)'}], 180);
+      }
     }
     $('[data-up]').onclick = () => move(index-1);
     $('[data-down]').onclick = () => move(index+1);
