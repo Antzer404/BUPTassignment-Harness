@@ -117,7 +117,7 @@ def test_health_skills_samples_and_static(tmp_path: Path) -> None:
         assert health.status_code == 200
         data = health.json()
         assert data["status"] == "ok"
-        assert data["version"] == __version__ == "0.3.0"
+        assert data["version"] == __version__ == "0.4.0"
         assert data["mode"] == "fake"
         assert data["model"] == "fake-miniworkbuddy"
         assert data["llm_configured"] is True
