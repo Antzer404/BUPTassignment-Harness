@@ -55,4 +55,4 @@ jobs:
           test "$(ls *.dmg | wc -l)" -eq 2
           test "$(ls *.exe | wc -l)" -eq 1
           sha256sum *.dmg *.exe > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "页鸣 $GITHUB_REF_NAME · 桌面版" --notes "macOS 请按处理器选择 arm64 或 x64 DMG，Windows 使用 x64 EXE。内置 Python 引擎，无需另装开发环境。默认离线，使用 Cmd/Ctrl + 逗号打开模型设置。未使用开发者证书签名或 Apple 公证，系统可能提示未知发布者。附 SHA-256 校验清单。" *.dmg *.exe SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "页鸣 $GITHUB_REF_NAME · 桌面版" --notes "macOS 请按处理器选择 arm64 或 x64 DMG，Windows 使用 x64 EXE。内置 Python 引擎，无需另装开发环境。新增会话归档与回收站、分步教程、个人技能库及导入导出、本地素材上传、执行记录与高级设置。默认离线，点击页头设置连接模型。未使用开发者证书签名或 Apple 公证，系统可能提示未知发布者。附 SHA-256 校验清单。" *.dmg *.exe SHA256SUMS.txt

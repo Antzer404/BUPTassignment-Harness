@@ -2,7 +2,7 @@
   "name":"yeming",
   "productName":"Yeming",
   "description":"页鸣 · 一句话成稿，开口就能讲",
-  "version":"1.0.0",
+  "version":"1.1.0",
   "author":"MiniWorkBuddy Team",
   "main":"desktop/main.cjs",
   "devDependencies":{"electron":"45.7.0","electron-builder":"26.18.0"},
