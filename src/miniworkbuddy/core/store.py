@@ -135,6 +135,7 @@ class SessionStore:
         return {
             "id": session["id"],
             "title": session.get("title", "新会话"),
+            "folder": session.get("folder", "active"),
             "created_at": session.get("created_at"),
             "updated_at": session.get("updated_at"),
             "version": session.get("version", 0),

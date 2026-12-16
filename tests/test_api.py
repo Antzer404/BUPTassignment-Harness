@@ -589,3 +589,19 @@ def test_editor_model_contract(tmp_path: Path) -> None:
         assert "omit" not in str(llm.chat_json.call_args)
         llm.chat_json.return_value = ({"title": " "}, {})
         assert client.post("/api/editor/rewrite", json=body).status_code == 400
+
+
+def test_session_folders(tmp_path: Path) -> None:
+    app, manager = _app(tmp_path)
+    with TestClient(app) as client:
+        sid = client.post("/api/sessions", json={}).json()["session"]["id"]
+        url = "/api/sessions/" + sid
+        headers = {"X-Confirm-Delete": sid}
+        assert client.delete(url, headers=headers).status_code == 409
+        for folder in ["archived", "active", "trash", "active", "trash"]:
+            assert client.patch(url, json={"folder": folder}).status_code == 200
+            assert client.get("/api/sessions").json()["sessions"][0]["folder"] == folder
+        assert client.post("/api/tasks", json={"session_id": sid, "instruction": "test"}).status_code == 409
+        assert client.delete(url).status_code == 400
+        assert client.delete(url, headers=headers).status_code == 200
+        assert not manager.store.session_dir(sid).exists()

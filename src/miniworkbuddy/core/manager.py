@@ -21,6 +21,8 @@ import copy
 import inspect
 import json
 import logging
+import re
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -206,6 +208,25 @@ class TaskManager:
     def list_sessions(self) -> list[dict[str, Any]]:
         return [self.store.session_summary(session) for session in self.store.list_sessions()]
 
+    def move_session(self, sid: str, folder: str) -> None:
+        if not re.fullmatch(r"ses_[a-f0-9]{12}", sid):
+            raise NotFound("会话不存在")
+        session = self.store.get_session(sid)
+        path = self.store.session_dir(sid)
+        if not session or session["id"] != sid or path.resolve().parent != self.store.sessions_dir.resolve():
+            raise NotFound("会话不存在")
+        if self._has_active_for_session(sid):
+            raise Conflict("请先结束当前任务")
+        if folder == "purge":
+            if session.get("folder") != "trash":
+                raise Conflict("请先移入回收站")
+            shutil.rmtree(path)
+            return
+        if folder not in ("active", "archived", "trash"):
+            raise BadRequest("未知会话分类")
+        session["folder"] = folder
+        self.store.save_session(session)
+
     def get_session_detail(self, sid: str) -> dict[str, Any] | None:
         return self.store.get_session(sid)
 
@@ -228,6 +249,8 @@ class TaskManager:
         if session is None:
             raise NotFound("会话不存在")
 
+        if session.get("folder") == "trash":
+            raise Conflict("请先恢复会话")
         items = list(uploads or [])
         if not items:
             raise BadRequest("未收到上传文件")
@@ -373,6 +396,8 @@ class TaskManager:
             session = self.store.get_session(session_id.strip())
             if session is None:
                 raise NotFound("会话不存在")
+            if session.get("folder") == "trash":
+                raise Conflict("请先恢复会话")
             if self._has_active_for_session(session["id"]):
                 raise Conflict("该会话已有任务在执行")
 

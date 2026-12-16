@@ -433,6 +433,21 @@ def create_app(
         session = await manager.create_session(title if isinstance(title, str) else None)
         return UTF8JSONResponse({"session": session}, status_code=201)
 
+    @app.patch("/api/sessions/{sid}")
+    async def move_session(sid: str, request: Request) -> dict[str, bool]:
+        data = await _read_json(request)
+        if not isinstance(data, dict) or data.get("folder") == "purge":
+            raise BadRequest("分类无效")
+        manager.move_session(sid, data.get("folder"))
+        return {"ok": True}
+
+    @app.delete("/api/sessions/{sid}")
+    async def purge_session(sid: str, request: Request) -> dict[str, bool]:
+        if request.headers.get("X-Confirm-Delete") != sid:
+            raise BadRequest("需要确认删除")
+        manager.move_session(sid, "purge")
+        return {"ok": True}
+
     @app.get("/api/sessions/{sid}")
     async def api_get_session(sid: str) -> dict[str, Any]:
         session = manager.get_session_detail(sid)
