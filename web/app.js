@@ -768,7 +768,12 @@
     if (!skillMeta(id)) return;
     if (state.selectedSkillId === id) return;
     state.selectedSkillId = id;
-    renderSkills();
+    // Keep DOM identity, keyboard focus and horizontal scroll during selection.
+    for (const card of document.querySelectorAll('#skillList [data-skill-id]')) {
+      const selected = card.dataset.skillId === id;
+      card.classList.toggle('is-selected', selected);
+      card.setAttribute('aria-pressed', String(selected));
+    }
     renderSkillHint();
   }
 
@@ -2683,6 +2688,11 @@
     if (!btn) return;
     const overlay = isArtifactsOverlay();
     const open = overlay ? document.body.classList.contains('artifacts-open') : !document.body.classList.contains('artifacts-collapsed');
+    const changed = btn.getAttribute('aria-expanded') !== String(open);
+    if (changed && overlay && open) $('btnClosePanel')?.focus({ preventScroll: true });
+    if (changed && !open && $('artifactsPanel')?.contains(document.activeElement)) {
+      btn.focus({ preventScroll: true });
+    }
     btn.setAttribute('aria-expanded', String(open));
     btn.classList.toggle('is-active', overlay && open);
   }
@@ -2705,11 +2715,14 @@
 
   function openSidebarDrawer() {
     document.body.classList.add('sidebar-open');
+    $('btnCloseSidebar')?.focus({ preventScroll: true });
     const btn = $('btnMenu');
     if (btn) btn.setAttribute('aria-expanded', 'true');
   }
   function closeSidebarDrawer() {
+    const wasOpen = document.body.classList.contains('sidebar-open');
     document.body.classList.remove('sidebar-open');
+    if (wasOpen && isSidebarOverlay()) $('btnMenu')?.focus({ preventScroll: true });
     const btn = $('btnMenu');
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }

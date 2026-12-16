@@ -5073,3 +5073,56 @@ code, pre, kbd {
   .prompt-card { padding: 11px; gap: 9px; }
   .prompt-go { display: none; }
 }
+
+/* Hidden drawers must also leave keyboard navigation. */
+@media (max-width: 1100px) {
+  body:not(.sidebar-open) .sidebar { visibility: hidden; }
+  .sidebar { transition-property: transform, visibility; }
+}
+@media (max-width: 1240px) {
+  body:not(.artifacts-open) .artifacts-panel { visibility: hidden; }
+  .artifacts-panel { transition-property: transform, visibility; }
+}
+@media (min-width: 1241px) {
+  .artifacts-panel { overflow: hidden; transition: width .22s ease, visibility .22s; }
+  body.artifacts-collapsed .artifacts-panel {
+    display: flex;
+    width: 0;
+    border: 0;
+    visibility: hidden;
+  }
+  .artifacts-panel > * { min-width: var(--panel-w); }
+}
+.skill-card.is-selected .skill-dot {
+  display: grid;
+  place-items: center;
+}
+.skill-card.is-selected .skill-dot::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translateY(-1px);
+  filter: drop-shadow(0 1px 1px #0006);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-dot, .prompt-icon { transition: transform .2s ease; }
+  .skill-card.is-selected .skill-dot { transform: scale(1.12); }
+  .prompt-card:hover .prompt-icon { transform: rotate(-3deg) translateY(-2px); }
+  :is(.btn, .icon-btn, .skill-card, .sample-chip, .artifact-item, .prompt-card):active:not(:disabled) {
+    scale: .97;
+  }
+  .rehearsal[open] { animation: modal-in .2s ease-out; }
+  .rehearsal[open]::backdrop { animation: fade-in .18s ease-out; }
+  .empty-state:not([hidden]) .prompt-card {
+    animation: cover-enter .28s ease-out backwards;
+  }
+  .prompt-card:nth-child(2) { animation-delay: 40ms !important; }
+  .prompt-card:nth-child(3) { animation-delay: 80ms !important; }
+  .prompt-card:nth-child(4) { animation-delay: 120ms !important; }
+}
+@keyframes cover-enter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
