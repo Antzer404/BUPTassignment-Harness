@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">页鸣 · 折页鸟</title>
+  <rect width="64" height="64" rx="16" fill="#214EE2"/>
+  <path fill="#FFBD45" d="M48 19 59 23 48 27Z"/>
+  <path fill="#fff" d="M7 25h22l5-7a9.5 9.5 0 0 1 17 6l-2 10c-2 10-10 16-21 16H11l10-10Z"/>
+  <path fill="#95DAFF" d="M7 25h22l10 11-18 2Z"/>
+  <path fill="#214EE2" d="m7 25 32 11-18 4Z"/>
+  <path fill="#fff" d="M7 25l26 11-12 2Z"/>
+  <circle cx="44" cy="21" r="2.3" fill="#14296D"/>
+</svg>
