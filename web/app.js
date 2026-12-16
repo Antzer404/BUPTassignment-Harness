@@ -2016,6 +2016,9 @@
       if (pptx) actions.push(`<a class="btn btn-primary" href="${downloadUrl(pptx)}" title="下载 ${esc(pptx.filename || 'PPTX')}">${icon('i-download')}下载 PPTX</a>`);
       if (preview) actions.push(`<button type="button" class="btn btn-soft" data-action="preview-artifact" data-artifact-id="${esc(preview.id)}" data-focus-key="result-preview-${esc(ts.id)}">${icon('i-monitor')}查看网页预览</button>`);
       const deck = latestOfKind(arts, 'deck');
+      if (deck && deck.id === latestOfKind(allArtifacts(), 'deck')?.id) {
+        actions.push(`<button type="button" class="btn btn-soft" data-edit="${esc(deck.id)}" data-theme="${esc(ts.skillId || '')}">${icon('i-edit')}编辑文稿</button>`);
+      }
       if (deck) actions.push(`<button type="button" class="btn btn-soft" data-rehearse="${rawUrl(deck)}">${icon('i-clock')}演讲排练</button>`);
       if (arts.length) actions.push(`<button type="button" class="btn btn-ghost" data-action="open-artifacts">${icon('i-panel')}查看全部产物</button>`);
       actions.push(`<button type="button" class="btn btn-ghost" data-action="copy-summary" data-task-id="${esc(ts.id)}" data-focus-key="copy-${esc(ts.id)}">${icon('i-copy')}复制总结</button>`);
@@ -3290,11 +3293,21 @@
     };
   }
 
-  async function sendTask() {
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-edit]');
+    if (!button) return;
+    const sid = state.activeSessionId;
+    window.openDeckEditor(button.dataset.edit, API, async edit => {
+      if (sid !== state.activeSessionId) throw Error('请返回原会话');
+      return sendTask(edit, button.dataset.theme);
+    });
+  });
+
+  async function sendTask(edit, theme) {
     if (state.sending) return;
     const input = $('promptInput');
     if (!input) return;
-    const instruction = String(input.value || '').trim();
+    const instruction = edit ? `保存编辑稿（${edit.slides.length} 页）` : String(input.value || '').trim();
     if (!instruction) {
       showComposerError('请先描述你想做的 PPT 任务');
       updateComposer();
@@ -3314,13 +3327,13 @@
     }
     if (state.sessionLoading || state.sessionError) return;
 
-    const skillId = currentSkillId();
-    const sampleIds = Array.from(state.selectedSampleIds);
+    const skillId = theme || currentSkillId();
+    const sampleIds = edit ? [] : Array.from(state.selectedSampleIds);
     const sampleNames = sampleIds.map((id) => {
       const s = sampleById(id);
       return s ? s.name : id;
     });
-    const payload = { instruction, skill_id: skillId, sample_ids: sampleIds };
+    const payload = { instruction, edit, skill_id: skillId, sample_ids: sampleIds };
     if (state.activeSessionId) payload.session_id = state.activeSessionId;
 
     state.sending = true;
@@ -3377,9 +3390,9 @@
       }
 
       // 清空输入与素材选择（风格保留，方便连续生成）
-      input.value = '';
+      if (!edit) input.value = '';
       autoGrowInput();
-      state.selectedSampleIds.clear();
+      if (!edit) state.selectedSampleIds.clear();
       state.sendError = null;
       renderSamples();
       renderMessages({ scroll: 'bottom' });
@@ -3393,7 +3406,9 @@
 
       // 建立实时订阅：新任务从 after=0 开始
       subscribeTask(task.id, 0);
+      return true;
     } catch (err) {
+      if (edit) throw err;
       const msg = (err && err.message) || '发送失败，请稍后重试';
       showComposerError(msg);
       updateComposer();
@@ -3863,7 +3878,7 @@
       });
     }
     const sendBtn = $('sendBtn');
-    if (sendBtn) sendBtn.addEventListener('click', sendTask);
+    if (sendBtn) sendBtn.addEventListener('click', () => sendTask());
     const btnFillExample = $('btnFillExample');
     if (btnFillExample) btnFillExample.addEventListener('click', () => fillExample(null));
 
