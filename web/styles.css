@@ -5010,3 +5010,24 @@ code, pre, kbd {
     scroll-behavior: auto;
   }
 }
+
+.rehearsal {
+  margin: auto;
+  width: min(640px, 94vw);
+  max-height: 92dvh;
+  padding: clamp(16px, 4vw, 32px);
+  border: none;
+  border-radius: 20px;
+  color: #183533;
+  background: white;
+}
+.rehearsal::backdrop { background: #10282899; }
+.rehearsal header, .rehearsal footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rehearsal header { justify-content: space-between; }
+.rehearsal p { font: 600 18px monospace; margin: 20px 0; color: #097465; }
+.rehearsal p.late { color: #b34218; }
+.rehearsal progress { width: 100%; accent-color: #097465; margin-top: 16px; }
+.rehearsal article { margin: 16px 0; height: min(34dvh, 300px); overflow: auto; overflow-wrap: anywhere; }
+.rehearsal small { color: #526964; }
+.rehearsal h2 { font-size: 22px; margin: 12px 0; }
+.rehearsal article div { font-size: 18px; line-height: 1.8; white-space: pre-wrap; }

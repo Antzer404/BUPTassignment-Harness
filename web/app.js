@@ -2006,6 +2006,8 @@
       const actions = [];
       if (pptx) actions.push(`<a class="btn btn-primary" href="${downloadUrl(pptx)}" title="下载 ${esc(pptx.filename || 'PPTX')}">${icon('i-download')}下载 PPTX</a>`);
       if (preview) actions.push(`<button type="button" class="btn btn-soft" data-action="preview-artifact" data-artifact-id="${esc(preview.id)}" data-focus-key="result-preview-${esc(ts.id)}">${icon('i-monitor')}查看网页预览</button>`);
+      const deck = latestOfKind(arts, 'deck');
+      if (deck) actions.push(`<button type="button" class="btn btn-soft" data-rehearse="${rawUrl(deck)}">${icon('i-clock')}演讲排练</button>`);
       if (arts.length) actions.push(`<button type="button" class="btn btn-ghost" data-action="open-artifacts">${icon('i-panel')}查看全部产物</button>`);
       actions.push(`<button type="button" class="btn btn-ghost" data-action="copy-summary" data-task-id="${esc(ts.id)}" data-focus-key="copy-${esc(ts.id)}">${icon('i-copy')}复制总结</button>`);
       return `<div class="task-result is-success">
