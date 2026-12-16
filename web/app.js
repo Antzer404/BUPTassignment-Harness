@@ -1605,7 +1605,7 @@
     }
     // 页面标题随会话标题变化
     const title = state.session && (state.session.title || state.session.deck_title);
-    document.title = (title ? truncateText(title, 28) + ' · ' : '') + 'MiniWorkBuddy';
+    document.title = (title ? truncateText(title, 28) + ' · ' : '') + '页鸣';
   }
 
   function scrollToBottom(smooth) {

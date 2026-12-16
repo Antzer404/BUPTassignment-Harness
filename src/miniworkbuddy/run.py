@@ -176,7 +176,7 @@ def check_environment(
     def line(mark: str, title: str, detail: str) -> None:
         print(f"{mark} {title}: {detail}")
 
-    print(f"MiniWorkBuddy 环境检查（v{__version__}）")
+    print(f"页鸣 (MiniWorkBuddy) 环境检查（v{__version__}）")
     print("-" * 62)
 
     # 1) Python 版本
@@ -312,7 +312,7 @@ def _port_type(value: str) -> int:
 def build_parser(settings: Settings) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="miniworkbuddy",
-        description="MiniWorkBuddy：一句话生成 PPT 的本地智能助手（Plan-Execute-Replan）",
+        description="页鸣 (MiniWorkBuddy)：一句话生成 PPT 的本地智能助手（Plan-Execute-Replan）",
         epilog="示例：python -m miniworkbuddy --fake    # 离线演示，无需 API Key",
     )
     parser.add_argument("--host", default=settings.host, help=f"监听地址（默认 {settings.host}，可用 HOST 环境变量覆盖）")
@@ -364,7 +364,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     url = _browse_url(host, port)
-    print(f"MiniWorkBuddy v{__version__}")
+    print(f"页鸣 (MiniWorkBuddy) v{__version__}")
     print(f"  运行模式：{'离线演示（FakeLLM，无需 API Key）' if mode == 'fake' else '在线（真实大模型）'}")
     print(f"  访问地址：{url}")
     print("  按 Ctrl+C 停止服务")

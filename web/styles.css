@@ -435,17 +435,7 @@ code, pre, kbd {
   width: 36px;
   height: 36px;
   flex: none;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0ea5e9 100%);
-  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
-}
-
-.brand-mark .icon {
-  width: 20px;
-  height: 20px;
+  filter: drop-shadow(0 3px 5px #214ee228);
 }
 
 .brand-text {
@@ -464,6 +454,10 @@ code, pre, kbd {
 }
 
 .brand-accent {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  margin-left: 3px;
   color: var(--primary);
 }
 

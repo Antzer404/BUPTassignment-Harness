@@ -291,7 +291,7 @@ def create_app(
             logger.exception("关闭 TaskManager 时发生错误")
 
     app = FastAPI(
-        title="MiniWorkBuddy",
+        title="页鸣 (MiniWorkBuddy)",
         description="一句话生成 PPT 的本地智能助手（Plan-Execute-Replan）",
         version=__version__,
         docs_url=None,
