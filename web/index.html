@@ -319,6 +319,7 @@
 <script src="/static/timing.js" defer></script>
 <script src="/static/rehearsal.js" defer></script>
 <script src="/static/editor.js" defer></script>
+<script src="/static/library.js" defer></script>
 <script src="/static/app.js" defer></script>
   <dialog id="guide" class="ym-dialog" aria-label="页鸣入门">
     <form method="dialog"><button class="btn btn-ghost">关闭</button></form>
@@ -434,7 +435,29 @@
           </div>
 
 
-    <div id="skillActions"></div>
+        <div class="ym-actions">
+      <button class="btn btn-soft" onclick="document.getElementById('importPack').click()">导入 JSON</button>
+      <input type="file" id="importPack" accept=".json" hidden>
+      <button class="btn btn-outline" id="exportPack">导出选中技能</button>
+      <button class="btn btn-ghost ym-danger" id="removePack" hidden>移除技能</button>
+    </div>
+    <details id="designSkill">
+      <summary>＋ 创建我的技能</summary>
+      <p>基于选中风格创建，未选择时使用默认模板。技能可保存到本机，也能导出给搭档。</p>
+      <form id="newPack">
+        <label>技能名称<input name="name" required maxlength="40" placeholder="例如：实验室周报"></label>
+        <label>写作与排版要求<textarea name="guide" rows="3" required maxlength="3000" placeholder="先给实验结论，再说明条件、误差和下一步。每页只讲一个问题。"></textarea></label>
+        <div class="ym-actions">
+          <label>主色 <input type="color" name="primary" value="#245bd3"></label>
+          <label>强调 <input type="color" name="accent" value="#089183"></label>
+          <label>建议页数 <input type="number" name="pages" value="8" min="3" max="14" required></label>
+          <label>装饰 <select name="motif"><option value="corner_bars">角标</option><option value="dot_grid">点阵</option><option value="line_grid">网格</option><option value="ring">圆环</option><option value="blob">色块</option><option value="none">无</option></select></label>
+          <button class="btn btn-primary" type="submit">保存并使用</button>
+        </div>
+      </form>
+    </details>
+    <p role="status" id="libraryStatus"></p>
+
   </dialog>
 </body>
 </html>

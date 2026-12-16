@@ -39,3 +39,11 @@
   .composer-foot-left .btn { padding:7px; }
   #guide .prompt-grid, #materialPicker .sample-grid { grid-template-columns:1fr; }
 }
+#designSkill { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
+#designSkill summary { cursor:pointer; font-weight:500; color:var(--primary); font-size:14px; }
+#newPack label { display:block; font-size:13px; color:var(--ink-2); }
+#newPack :is(input,textarea,select) { border:1px solid var(--line); border-radius:8px; padding:7px; background:white; vertical-align:middle; }
+#newPack input[type=color] { padding:2px; }
+#newPack input[type=number] { width:60px; }
+#newPack input[name=name],#newPack textarea { display:block; width:100%; margin:6px 0 12px; resize:vertical; }
+#libraryStatus { color:var(--primary); }

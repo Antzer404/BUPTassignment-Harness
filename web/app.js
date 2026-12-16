@@ -739,6 +739,8 @@
     const skill = currentSkill();
     $('chooseStyle').textContent = state.selectedSkillId ? '风格 · ' + skill.name : '风格';
     $('autoStyle').setAttribute('aria-pressed', String(!state.selectedSkillId));
+    $('removePack').hidden = !state.selectedSkillId?.startsWith('user-');
+    $('exportPack').disabled = !state.selectedSkillId;
     $('skillHint').hidden = !state.selectedSkillId;
     const text = $('skillHintText');
     const btn = $('btnFillExample');
@@ -3899,6 +3901,7 @@
   }
   function bindEvents() {
     bindWorkspace();
+    window.bindLibrary({api:API, current:currentSkillId, refresh:loadSkills, choose:selectSkill});
     document.querySelectorAll('[data-folder]').forEach(b => b.onclick = () => chooseFolder(b.dataset.folder));
     // 全局委托
     document.addEventListener('click', onDocumentClick);
