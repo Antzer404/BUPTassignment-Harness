@@ -19,7 +19,7 @@
   --ink-2: #334155;
   --ink-3: #475569;
   --muted: #64748b;
-  --muted-2: #94a3b8;
+  --muted-2: #66758b;
 
   --line: #e5e8ef;
   --line-2: #eef0f5;
@@ -62,7 +62,7 @@
   --r-lg: 16px;
   --r-xl: 20px;
 
-  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC",
+  --font: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui,
     "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Cascadia Code", Consolas,
     "Courier New", monospace;
@@ -218,7 +218,7 @@ code, pre, kbd {
   border-radius: 10px;
   border: 1px solid transparent;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
@@ -457,7 +457,7 @@ code, pre, kbd {
 
 .brand-name {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
   white-space: nowrap;
@@ -493,7 +493,7 @@ code, pre, kbd {
   background: #fff;
   border-radius: 10px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-2);
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -521,8 +521,8 @@ code, pre, kbd {
   border-radius: 999px;
   background: var(--primary-50);
   color: var(--primary);
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   display: inline-grid;
   place-items: center;
   font-variant-numeric: tabular-nums;
@@ -542,7 +542,7 @@ code, pre, kbd {
   border: 1px solid var(--line);
   background: #fff;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-2);
   transition: background 0.15s ease, border-color 0.15s ease;
   max-width: 260px;
@@ -556,7 +556,7 @@ code, pre, kbd {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #94a3b8;
+  background: #66758b;
   flex: none;
 }
 
@@ -613,7 +613,7 @@ code, pre, kbd {
   background: var(--primary);
   color: #fff;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
   transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
   white-space: nowrap;
@@ -652,7 +652,7 @@ code, pre, kbd {
   align-items: center;
   gap: 7px;
   font-size: 12.5px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
@@ -664,8 +664,8 @@ code, pre, kbd {
   border-radius: 999px;
   background: var(--surface-3);
   color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   display: inline-grid;
   place-items: center;
   font-variant-numeric: tabular-nums;
@@ -740,7 +740,7 @@ code, pre, kbd {
 
 .si-title {
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   line-height: 1.4;
   display: -webkit-box;
@@ -759,7 +759,7 @@ code, pre, kbd {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted-2);
   line-height: 1.4;
 }
@@ -781,8 +781,8 @@ code, pre, kbd {
   border-radius: 5px;
   background: var(--surface-3);
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -801,7 +801,7 @@ code, pre, kbd {
   align-items: center;
   gap: 4px;
   color: var(--primary);
-  font-weight: 650;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -835,7 +835,7 @@ code, pre, kbd {
 .side-empty strong {
   color: var(--ink-2);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .side-empty .btn {
@@ -877,7 +877,7 @@ code, pre, kbd {
 .tip-text strong {
   display: block;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
   margin-bottom: 2px;
 }
@@ -924,7 +924,7 @@ code, pre, kbd {
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-3);
   letter-spacing: 0.01em;
 }
@@ -938,7 +938,7 @@ code, pre, kbd {
 .hero h1 {
   margin: 16px 0 0;
   font-size: clamp(28px, 3.1vw, 38px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.18;
   color: var(--ink);
@@ -977,7 +977,7 @@ code, pre, kbd {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-2);
   box-shadow: var(--shadow-sm);
   white-space: nowrap;
@@ -990,7 +990,7 @@ code, pre, kbd {
   background: var(--primary-50);
   color: var(--primary);
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   display: grid;
   place-items: center;
 }
@@ -1027,7 +1027,7 @@ code, pre, kbd {
 
 .section-heading h2 {
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -1125,15 +1125,15 @@ code, pre, kbd {
 }
 
 .prompt-tag {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
 .prompt-text {
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 400;
   line-height: 1.55;
   color: var(--ink-2);
   word-break: break-word;
@@ -1226,7 +1226,7 @@ code, pre, kbd {
 
 .sample-name {
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   line-height: 1.4;
   overflow: hidden;
@@ -1248,8 +1248,8 @@ code, pre, kbd {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
-  font-weight: 650;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted-2);
   margin-top: 2px;
   text-transform: uppercase;
@@ -1349,8 +1349,8 @@ code, pre, kbd {
   border-radius: 6px;
   background: #fff;
   border: 1px solid var(--line);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -1367,7 +1367,7 @@ code, pre, kbd {
 }
 
 .meta-time {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted-2);
   margin-left: 2px;
 }
@@ -1451,7 +1451,7 @@ code, pre, kbd {
 
 .task-title {
   font-size: 14.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.4;
   word-break: break-word;
@@ -1489,7 +1489,7 @@ code, pre, kbd {
 
 .task-meta .task-id {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-2);
   background: var(--surface-2);
   border: 1px solid var(--line-2);
@@ -1511,7 +1511,7 @@ code, pre, kbd {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -1532,7 +1532,7 @@ code, pre, kbd {
 }
 
 .status-badge.is-queued::before {
-  background: #94a3b8;
+  background: #66758b;
 }
 
 .status-badge.is-running {
@@ -1575,7 +1575,7 @@ code, pre, kbd {
   background: #fff;
   color: var(--ink-2);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -1653,7 +1653,7 @@ code, pre, kbd {
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.45;
 }
@@ -1663,8 +1663,8 @@ code, pre, kbd {
   border-radius: 999px;
   background: #eef1f6;
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1712,8 +1712,8 @@ code, pre, kbd {
 }
 
 .pf-label {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--muted-2);
   text-transform: uppercase;
@@ -1815,7 +1815,7 @@ code, pre, kbd {
 .tl-node.is-skipped {
   background: #f1f5f9;
   border-color: #e2e8f0;
-  color: #94a3b8;
+  color: #66758b;
 }
 
 .tl-node.is-pending {
@@ -1868,8 +1868,8 @@ code, pre, kbd {
 }
 
 .tl-index {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--muted-2);
   font-variant-numeric: tabular-nums;
   min-width: 13px;
@@ -1883,8 +1883,8 @@ code, pre, kbd {
   border-radius: 6px;
   background: #f0f3f8;
   color: #3b4a63;
-  font-size: 10.5px;
-  font-weight: 650;
+  font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.6;
 }
@@ -1897,7 +1897,7 @@ code, pre, kbd {
 
 .tl-title {
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   line-height: 1.45;
   word-break: break-word;
@@ -1913,7 +1913,7 @@ code, pre, kbd {
 }
 
 .tl-duration {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--line-2);
@@ -1924,8 +1924,8 @@ code, pre, kbd {
 }
 
 .tl-attempts {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--amber-700);
   background: var(--amber-50);
   padding: 1px 6px;
@@ -1937,8 +1937,8 @@ code, pre, kbd {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 5px;
   white-space: nowrap;
@@ -2024,7 +2024,7 @@ code, pre, kbd {
   background: var(--primary-50);
   color: var(--primary-700);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.6;
   max-width: 100%;
   transition: background 0.14s ease;
@@ -2076,8 +2076,8 @@ code, pre, kbd {
   border-radius: 5px;
   background: var(--violet-100);
   color: #6d28d9;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
   line-height: 1.6;
 }
@@ -2088,7 +2088,7 @@ code, pre, kbd {
 }
 
 .replan-text b {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* 内联待确认卡片 */
@@ -2138,8 +2138,8 @@ code, pre, kbd {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
-  font-weight: 750;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--amber-800);
   line-height: 1.5;
@@ -2165,7 +2165,7 @@ code, pre, kbd {
 .ci-title {
   margin-top: 2px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.45;
   word-break: break-word;
@@ -2196,7 +2196,7 @@ code, pre, kbd {
 .ci-detail .detail-label {
   flex: none;
   color: var(--muted);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .ci-detail code {
@@ -2222,14 +2222,14 @@ code, pre, kbd {
 
 .ci-meta strong {
   color: var(--ink-2);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .ci-countdown {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--amber-700);
   font-variant-numeric: tabular-nums;
 }
@@ -2367,7 +2367,7 @@ code, pre, kbd {
 
 .result-title {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.45;
 }
@@ -2489,7 +2489,7 @@ code, pre, kbd {
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-2);
 }
 
@@ -2593,7 +2593,7 @@ code, pre, kbd {
   gap: 4px;
   flex: none;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -2621,7 +2621,7 @@ code, pre, kbd {
   background: #fff;
   color: var(--ink-2);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.55;
   transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
@@ -2658,7 +2658,7 @@ code, pre, kbd {
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary);
   line-height: 1.5;
   animation: fade-in 0.2s ease;
@@ -2734,7 +2734,7 @@ code, pre, kbd {
 
 .skill-name {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -2744,7 +2744,7 @@ code, pre, kbd {
 }
 
 .skill-desc {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-2);
   white-space: normal;
   overflow: hidden;
@@ -2795,7 +2795,7 @@ code, pre, kbd {
   padding: 2px 5px;
   border-radius: 6px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--primary);
   white-space: nowrap;
   transition: background 0.14s ease;
@@ -2848,8 +2848,8 @@ code, pre, kbd {
   border-bottom-width: 2px;
   border-radius: 5px;
   background: #fbfcfd;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -2866,7 +2866,7 @@ code, pre, kbd {
   padding: 0 8px;
   border-radius: 8px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--muted);
   cursor: pointer;
   list-style: none;
@@ -2937,7 +2937,7 @@ code, pre, kbd {
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--amber-700);
   line-height: 1.4;
   animation: fade-in 0.2s ease;
@@ -2964,7 +2964,7 @@ code, pre, kbd {
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
   box-shadow: var(--shadow-primary);
@@ -2989,7 +2989,7 @@ code, pre, kbd {
 
 .btn-send:disabled {
   background: #e2e8f0;
-  color: #94a3b8;
+  color: #66758b;
   box-shadow: none;
   opacity: 0.9;
 }
@@ -3046,7 +3046,7 @@ code, pre, kbd {
 
 .panel-title h2 {
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -3058,8 +3058,8 @@ code, pre, kbd {
   border-radius: 999px;
   background: var(--surface-3);
   color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   display: inline-grid;
   place-items: center;
   font-variant-numeric: tabular-nums;
@@ -3106,7 +3106,7 @@ code, pre, kbd {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.55;
   color: var(--muted-2);
 }
@@ -3151,7 +3151,7 @@ code, pre, kbd {
 
 .preview-empty-title {
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink-2);
 }
 
@@ -3187,7 +3187,7 @@ code, pre, kbd {
   min-width: 0;
   flex: 1;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -3212,7 +3212,7 @@ code, pre, kbd {
   background: var(--surface-3);
   color: var(--muted);
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.7;
   font-variant-numeric: tabular-nums;
 }
@@ -3228,7 +3228,7 @@ code, pre, kbd {
   background: var(--green-50);
   color: var(--green-700);
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -3297,7 +3297,7 @@ code, pre, kbd {
   gap: 8px;
   padding: 7px 11px;
   border-top: 1px solid var(--line-2);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -3307,7 +3307,7 @@ code, pre, kbd {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-2);
 }
 
@@ -3325,8 +3325,8 @@ code, pre, kbd {
   height: 24px;
   padding: 0 7px;
   border-radius: 7px;
-  font-size: 10.5px;
-  font-weight: 650;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--primary-700);
   background: var(--primary-50);
   transition: background 0.14s ease;
@@ -3423,7 +3423,7 @@ code, pre, kbd {
 
 .pptx-visual-kicker {
   font-size: 9.5px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   opacity: 0.82;
@@ -3432,7 +3432,7 @@ code, pre, kbd {
 .pptx-visual-title {
   margin-top: 2px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -3471,7 +3471,7 @@ code, pre, kbd {
 
 .pptx-label {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -3479,7 +3479,7 @@ code, pre, kbd {
 .pptx-filename {
   margin-top: 1px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   word-break: break-all;
   line-height: 1.5;
@@ -3491,7 +3491,7 @@ code, pre, kbd {
   flex-wrap: wrap;
   gap: 3px 8px;
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -3526,7 +3526,7 @@ code, pre, kbd {
   align-items: flex-start;
   gap: 5px;
   margin-top: 8px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -3563,7 +3563,7 @@ code, pre, kbd {
   flex: 1;
   min-width: 0;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -3663,7 +3663,7 @@ code, pre, kbd {
 
 .file-card-title {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.4;
   word-break: break-word;
@@ -3672,7 +3672,7 @@ code, pre, kbd {
 .file-card-name {
   margin-top: 2px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   word-break: break-all;
   line-height: 1.5;
@@ -3714,15 +3714,15 @@ code, pre, kbd {
 
 .ag-name {
   font-size: 11px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--muted);
   text-transform: uppercase;
 }
 
 .ag-count {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--muted-2);
   background: var(--surface-3);
   padding: 0 6px;
@@ -3827,7 +3827,7 @@ code, pre, kbd {
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   line-height: 1.4;
   min-width: 0;
@@ -3842,7 +3842,7 @@ code, pre, kbd {
 .ai-badge {
   flex: none;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0 4px;
   border-radius: 4px;
   background: var(--surface-3);
@@ -3871,7 +3871,7 @@ code, pre, kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 2px 6px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -3885,7 +3885,7 @@ code, pre, kbd {
 
 .ai-new {
   font-size: 9px;
-  font-weight: 750;
+  font-weight: 600;
   color: var(--primary);
   background: var(--primary-50);
   padding: 0 4px;
@@ -4018,8 +4018,8 @@ code, pre, kbd {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
-  font-weight: 750;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--amber-800);
   line-height: 1.5;
@@ -4037,7 +4037,7 @@ code, pre, kbd {
 .confirm-modal h3 {
   margin-top: 5px;
   font-size: 17px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
   line-height: 1.4;
@@ -4067,7 +4067,7 @@ code, pre, kbd {
 
 .confirm-detail .detail-label {
   flex: none;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -4091,14 +4091,14 @@ code, pre, kbd {
 
 .confirm-meta strong {
   color: var(--ink-2);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .confirm-countdown {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--amber-700);
   font-variant-numeric: tabular-nums;
 }
@@ -4164,7 +4164,7 @@ code, pre, kbd {
 
 .confirm-hint {
   margin-top: 10px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.55;
   color: var(--muted-2);
 }
@@ -4210,7 +4210,7 @@ code, pre, kbd {
 
 .pm-title h3 {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -4459,7 +4459,7 @@ code, pre, kbd {
 .main-error-text strong {
   display: block;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -5031,3 +5031,45 @@ code, pre, kbd {
 .rehearsal small { color: #526964; }
 .rehearsal h2 { font-size: 22px; margin: 12px 0; }
 .rehearsal article div { font-size: 18px; line-height: 1.8; white-space: pre-wrap; }
+
+/* Create a deck: use compact cover studies in place of generic task icons. */
+.hero h1 { letter-spacing: -.025em; }
+.hero-sub { text-wrap: balance; }
+.prompt-card { align-items: center; }
+.prompt-text { font-size: 14px; font-weight: 600; color: var(--ink); }
+.prompt-tag { font-weight: 400; }
+.prompt-card .prompt-icon {
+  display: block;
+  width: clamp(68px, 6vw, 92px);
+  height: auto;
+  aspect-ratio: 16/10;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #122550 55%, #2254bc 55% 72%, #528cff 72%);
+  color: white;
+}
+.prompt-icon .icon { display: none; }
+.prompt-icon::before, .prompt-icon::after {
+  content: "";
+  position: absolute;
+  left: 10%; top: 28%;
+  width: 43%; height: 6%;
+  background: currentColor;
+  box-shadow: 0 5px currentColor;
+}
+.prompt-icon::after { top: 65%; width: 22%; height: 3%; box-shadow: none; opacity: .7; }
+.tone-green .prompt-icon {
+  background: radial-gradient(circle at 87% 86%, #adceac 24%, #428778 25% 40%, #10483e 41%);
+}
+.tone-night .prompt-icon {
+  background: repeating-radial-gradient(ellipse at 100% 50%, #17163b 0 5%, #8973ff 6%, #17163b 8% 11%);
+}
+.tone-ink .prompt-icon {
+  color: #252925;
+  background: radial-gradient(circle at 76% 50%, #262626 18%, transparent 19%), #eeeae2;
+}
+@media (max-width: 480px) {
+  .prompt-card { padding: 11px; gap: 9px; }
+  .prompt-go { display: none; }
+}
