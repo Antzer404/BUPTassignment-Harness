@@ -1,4 +1,8 @@
-# MiniWorkBuddy · 一句话生成 PPT 的本地智能助手
+<img src="web/yeming.svg" width="72" alt="页鸣折页鸟">
+
+# 页鸣 YEMING · 一句话成稿，开口就能讲
+
+课程项目 MiniWorkBuddy 的本地演示文稿助手。页鸣取「页」与「鸣」，折页鸟将幻灯片和演讲联系起来。[矢量标志](web/yeming.svg) · [透明 PNG](web/yeming.png)
 
 > 北京邮电大学课程大作业 —— 自研 Plan-Execute-Replan Agent 主循环（**不使用任何 Agent 编排框架**），输入一句自然语言需求或附带 CSV/Excel/Markdown 数据，产出结构完整、带原生图表与演讲备注的 `.pptx` 成稿，并提供可实时查看的网页预览与过程轨迹。
 
@@ -6,7 +10,7 @@
 | --- | --- |
 | 课程 | 北京邮电大学 · 大作业（题目：MiniWorkBuddy） |
 | 仓库 | <https://github.com/Antzer404/BUPTassignment-Harness> |
-| 当前版本 | `v0.5.0`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
+| 当前版本 | `v0.5.1`（见 [Releases](https://github.com/Antzer404/BUPTassignment-Harness/releases)） |
 | 技术栈 | Python 3.11+ · FastAPI · 原生 HTML/CSS/JS（无构建步骤）· python-pptx · pandas/openpyxl · SSE |
 | 大模型 | DeepSeek（`deepseek-flash`），任何 OpenAI 兼容 Chat Completions 接口均可 |
 | 成员 | 成员 A：`xz200802`（实现与文档）· 成员 B：`Antzer404`（仓库初始化、演讲排练、计时讲稿与回归验收） |
