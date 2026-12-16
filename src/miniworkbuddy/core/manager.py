@@ -135,7 +135,7 @@ class TaskManager:
         self.mode = str(mode or "live")
         self.store = store if store is not None else SessionStore(settings)
         self.bus = bus if bus is not None else EventBus()
-        self.skills = skills if skills is not None else SkillRegistry(settings.skills_dir)
+        self.skills = skills if skills is not None else SkillRegistry(settings.skills_dir, Path(settings.runs_dir) / "user-skills")
         self.llm = llm if llm is not None else self._make_llm()
         self.executor = TaskExecutor(
             settings=settings,
@@ -432,6 +432,7 @@ class TaskManager:
             **({"edited_deck": edited} if edited else {}),
             "status": "queued",
             "skill_id": chosen_skill,
+            "explicit_skill": bool(skill_id),
             "created_at": now,
             "started_at": None,
             "finished_at": None,

@@ -605,3 +605,24 @@ def test_session_folders(tmp_path: Path) -> None:
         assert client.delete(url).status_code == 400
         assert client.delete(url, headers=headers).status_code == 200
         assert not manager.store.session_dir(sid).exists()
+
+
+def test_personal_skill_install_and_reload(tmp_path: Path) -> None:
+    app, manager = _app(tmp_path)
+    with TestClient(app) as client:
+        assert client.post("/api/skills", json={"id": "../bad"}).status_code == 400
+        assert client.delete("/api/skills/business-blue").status_code == 400
+        data = client.get("/api/skills/business-blue").json()
+        data.update(id="../../outside", name="课堂讲解", content_guide="每页一个知识点")
+        installed = client.post("/api/skills", json=data)
+        assert installed.status_code == 201, installed.text
+        sid = installed.json()["id"]
+        assert sid.startswith("user-")
+        manager.skills.reload()
+        assert client.get("/api/skills/" + sid).json()["content_guide"] == "每页一个知识点"
+        task = client.post("/api/tasks", json={"instruction": "商务汇报", "skill_id": sid}).json()["task"]
+        done = _wait_task(client, task["id"])
+        assert done["status"] == "completed" and done["plan"]["skill_id"] == sid
+        assert client.delete("/api/skills/" + sid).status_code == 200
+        manager.skills.reload()
+        assert client.get("/api/skills/" + sid).status_code == 404

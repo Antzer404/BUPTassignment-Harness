@@ -488,7 +488,9 @@ class _TaskRun:
             )
             source = "fallback"
 
-        # Honour the style chosen by the planner when it is a valid skill.
+        # Explicit selections take precedence over the planner's suggestion.
+        if self.task.get("explicit_skill"):
+            plan["skill_id"] = self.skill.id
         chosen = self.ex.skills.get(str(plan.get("skill_id") or ""))
         if chosen is not None:
             self.skill = chosen

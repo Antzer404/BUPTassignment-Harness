@@ -31,6 +31,7 @@ from ..core.editor import rewrite_slide
 from ..core.errors import BadRequest, NotFound, ServiceError
 from ..core.events import TERMINAL_EVENTS, format_sse
 from ..core.manager import TERMINAL_STATUSES, TaskManager
+from ..skills.loader import SkillError
 
 logger = logging.getLogger(__name__)
 
@@ -404,6 +405,29 @@ def create_app(
             "uptime_seconds": uptime,
             "time": now_iso(),
         }
+
+    @app.post("/api/skills", status_code=201)
+    async def install_skill(request: Request) -> dict[str, Any]:
+        data = await _read_json(request)
+        try:
+            return manager.skills.install(data).public()
+        except (SkillError, TypeError, ValueError, OverflowError) as exc:
+            raise BadRequest(f"技能格式错误：{exc}") from exc
+
+    @app.get("/api/skills/{sid}")
+    async def export_skill(sid: str) -> dict[str, Any]:
+        skill = manager.skills.get(sid)
+        if not skill:
+            raise NotFound("技能不存在")
+        return {**skill.public(), "content_guide": skill.content_guide}
+
+    @app.delete("/api/skills/{sid}")
+    async def remove_skill(sid: str) -> dict[str, bool]:
+        try:
+            manager.skills.remove(sid)
+        except SkillError as exc:
+            raise BadRequest(str(exc)) from exc
+        return {"ok": True}
 
     @app.get("/api/skills")
     async def api_skills() -> dict[str, Any]:

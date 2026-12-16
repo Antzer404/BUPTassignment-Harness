@@ -34,6 +34,8 @@ from __future__ import annotations
 
 import json
 import logging
+import re
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -169,7 +171,8 @@ def load_skill_file(path: Path) -> Skill:
 class SkillRegistry:
     """Loads every valid skill pack under ``skills_dir``."""
 
-    def __init__(self, skills_dir: str | Path):
+    def __init__(self, skills_dir: str | Path, personal_dir: Path | None = None):
+        self.personal_dir = personal_dir
         self.skills_dir = Path(skills_dir)
         self._skills: dict[str, Skill] = {}
         self.errors: list[str] = []
@@ -181,10 +184,13 @@ class SkillRegistry:
         if not self.skills_dir.is_dir():
             self.errors.append(f"技能目录不存在: {self.skills_dir}")
             return
-        for path in sorted(self.skills_dir.glob("*/skill.json")):
+        paths = sorted(self.skills_dir.glob("*/skill.json"))
+        if self.personal_dir:
+            paths.extend(sorted(self.personal_dir.glob("user-*/skill.json")))
+        for path in paths:
             try:
                 skill = load_skill_file(path)
-            except SkillError as exc:
+            except (SkillError, TypeError, ValueError, OSError) as exc:
                 msg = f"跳过无效技能 {path.parent.name}: {exc}"
                 self.errors.append(msg)
                 log.warning(msg)
@@ -195,6 +201,34 @@ class SkillRegistry:
                 log.warning(msg)
                 continue
             self._skills[skill.id] = skill
+
+    def install(self, data: dict) -> Skill:
+        if not self.personal_dir or not isinstance(data, dict):
+            raise SkillError("无法安装此技能")
+        if len(json.dumps(data, ensure_ascii=False).encode()) > 65536:
+            raise SkillError("技能文件不能超过 64 KB")
+        sid = "user-" + uuid.uuid4().hex
+        normalized = validate_skill_data({**data, "id": sid})
+        if len(normalized["name"]) > 40 or len(normalized["content_guide"]) > 3000:
+            raise SkillError("名称最多 40 字，内容指南最多 3000 字")
+        for font in normalized["theme"]["fonts"].values():
+            if not re.fullmatch(r"[\w .-]{1,80}", font):
+                raise SkillError("字体名称无效")
+        path = self.personal_dir / sid / "skill.json"
+        path.parent.mkdir(parents=True, exist_ok=False)
+        path.write_text(json.dumps(normalized, ensure_ascii=False, indent=2), encoding="utf-8")
+        skill = load_skill_file(path)
+        self._skills[sid] = skill
+        return skill
+
+    def remove(self, sid: str) -> None:
+        if not self.personal_dir or not re.fullmatch("user-[0-9a-f]{32}", sid) or sid not in self._skills:
+            raise SkillError("只能移除个人技能")
+        directory = self.personal_dir / sid
+        (directory / "skill.json").unlink()
+        del self._skills[sid]
+        if not any(directory.iterdir()):
+            directory.rmdir()
 
     # -- accessors ---------------------------------------------------------
     def list(self) -> list[Skill]:
